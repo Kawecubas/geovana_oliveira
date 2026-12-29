@@ -12,6 +12,10 @@ export default async function sitemap() {
     "/sobre-geovana",
     "/contato",
     "/privacidade",
+    "/lp-empreendimentos",
+    "/cidade-das-aguas",
+    "/paraiso-das-araucarias",
+    "/ara-entre-jardins",
     ...properties.map((p) => "/imoveis/" + p.slug),
   ].map((path) => ({ url: "https://geooliveiraimoveis.com.br" + path }));
 }

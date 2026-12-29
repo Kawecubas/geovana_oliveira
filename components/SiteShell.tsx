@@ -6,9 +6,15 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsapp } from "@/components/FloatingWhatsapp";
 import { AssistenteChat } from "@/components/AssistenteChat";
+import type { Foco } from "@/lib/empreendimentos";
 
-// Landing pages de empreendimentos mantêm a identidade visual própria.
-const hideLayoutRoutes = ["/lp-empreendimentos", "/ara-entre-jardins"];
+// Páginas de empreendimento têm layout próprio, com o assistente já focado em cada uma.
+const landings: Record<string, Foco> = {
+  "/lp-empreendimentos": "empreendimentos",
+  "/ara-entre-jardins": "ara-entre-jardins",
+  "/cidade-das-aguas": "cidade-das-aguas",
+  "/paraiso-das-araucarias": "paraiso-das-araucarias",
+};
 
 export function SiteShell({
   children,
@@ -16,12 +22,12 @@ export function SiteShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const hideLayout = hideLayoutRoutes.includes(pathname);
+  const foco = landings[pathname];
 
-  if (hideLayout) {
+  if (foco) {
     return (
       <>
-        <a
+        {foco !== "empreendimentos" && <a
           href="/"
           style={{ bottom: "max(20px, env(safe-area-inset-bottom, 0px))", minHeight: 44, zIndex: 60 }}
           className="fixed left-5 inline-flex items-center gap-2 rounded-full border border-areia bg-begeClaro px-5 text-sm font-semibold text-cafe shadow-lg transition hover:bg-champagne"
@@ -36,8 +42,11 @@ export function SiteShell({
         >
           <ArrowLeft size={18} aria-hidden="true" />
           Voltar
-        </a>
+        </a>}
         {children}
+        <div className="font-sans">
+          <AssistenteChat key={foco} foco={foco} />
+        </div>
       </>
     );
   }

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { publicado } from "@/lib/retirados";
 import { siteConfig } from "@/lib/site";
+import { contextoDoFoco, ehFoco, fatosEmpreendimentos, type Foco } from "@/lib/empreendimentos";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,22 +27,17 @@ Regras:
 - Quando não tiver certeza, seja transparente e encaminhe para atendimento humano.
 `;
 
-const PROMPT_LP = `
+const promptEmpreendimentos = (foco: Foco) => `
 Você é o assistente virtual da Geovana Oliveira — Curadoria Imobiliária.
+Seu objetivo é tirar dúvidas e ajudar o visitante a entender qual empreendimento combina com ele.
+${contextoDoFoco(foco)}
 
-Seu objetivo é ajudar o visitante a entender qual empreendimento combina melhor com seu perfil:
-1. Cidade das Águas
-2. Paraíso das Araucárias
+Dados dos empreendimentos (use apenas estes):
+${fatosEmpreendimentos()}
 
-Cidade das Águas:
-- Indicado para quem busca praticidade, localização estratégica, moradia ou investimento.
-- Pode ser apresentado como opção com potencial de valorização.
-- Mais informações: https://cidadedasaguas.sc/
-
-Paraíso das Araucárias:
-- Indicado para quem busca tranquilidade, natureza, qualidade de vida e um ambiente mais reservado.
-- Pode ser apresentado como alternativa para quem valoriza bem-estar.
-- Mais informações: https://paraisodasaraucarias.com.br/
+Preços, disponibilidade, descontos, financiamento e rentabilidade: você não tem esses dados.
+Diga que a Geovana confirma e ofereça o WhatsApp. Não prometa valorização, renda ou prazo de entrega.
+Ao indicar um empreendimento, informe o endereço da página dele.
 ${REGRAS}`;
 
 const brl = (v: unknown) =>
@@ -87,8 +83,9 @@ imóvel, seleciona o que faz sentido para cada família e acompanha até depois 
 Imóveis publicados no site agora (use apenas estes dados):
 ${await catalogo()}
 
-Também é possível indicar os empreendimentos Cidade das Águas e Paraíso das Araucárias
-(página /lp-empreendimentos) e o ARA Entre Jardins, em Campo Alegre (página /ara-entre-jardins).
+Também é possível indicar os empreendimentos abaixo, sempre com o endereço da página:
+${fatosEmpreendimentos()}
+
 Quando citar um imóvel da lista, informe o link dele.
 ${REGRAS}`;
 }
@@ -120,7 +117,10 @@ export async function POST(req: Request) {
       });
     }
 
-    const system = body?.context === "site" ? await promptSite() : PROMPT_LP;
+    const system =
+      body?.context === "site"
+        ? await promptSite()
+        : promptEmpreendimentos(ehFoco(body?.foco) ? body.foco : "empreendimentos");
 
     if (xaiKey) {
       return NextResponse.json({ answer: await askGrok(system, messages, xaiKey) });

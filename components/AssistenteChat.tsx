@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { getWhatsappUrl } from "@/lib/site";
+import type { Foco } from "@/lib/empreendimentos";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -19,15 +20,41 @@ const BOAS_VINDAS: Message = {
     "Olá! Sou o assistente da Geovana Oliveira. Me conte o que você procura — bairro, momento da família, número de quartos — e eu indico os imóveis que fazem sentido para você.",
 };
 
+const POR_FOCO: Record<Foco, { ola: string; sugestoes: string[] }> = {
+  "cidade-das-aguas": {
+    ola: "Olá! Sou o assistente da Geovana Oliveira. Posso explicar os residenciais da Cidade das Águas, as metragens, o lazer e a localização. O que você quer saber?",
+    sugestoes: ["Qual a diferença entre Arium, Arbo e Nola?", "Quando ficam prontos os residenciais?", "Tem estúdio para investir?", "Quero marcar uma visita"],
+  },
+  "paraiso-das-araucarias": {
+    ola: "Olá! Sou o assistente da Geovana Oliveira. Posso falar sobre os lotes, a estrutura e a localização do Paraíso das Araucárias. O que você quer saber?",
+    sugestoes: ["Qual o tamanho dos lotes?", "Ainda há lotes disponíveis?", "O que tem no condomínio?", "Qual a diferença para o ARA?"],
+  },
+  "ara-entre-jardins": {
+    ola: "Olá! Sou o assistente da Geovana Oliveira. Posso explicar a casa, as frações e o uso do ARA Entre Jardins. O que você quer saber?",
+    sugestoes: ["Como funciona a compra por fração?", "Quantas noites por ano eu posso usar?", "Quem cuida da casa?", "Como são divididos os custos?"],
+  },
+  empreendimentos: {
+    ola: "Olá! Sou o assistente da Geovana Oliveira. Me conte sua rotina e o que você imagina, e eu ajudo a comparar Cidade das Águas, Paraíso das Araucárias e ARA Entre Jardins.",
+    sugestoes: ["Quero morar em Joinville", "Procuro um terreno na serra", "Quero uma casa de campo pronta", "Quero investir, por onde começo?"],
+  },
+};
+
+const EVENTO = "assistente:abrir";
+
+/** Abre o assistente de qualquer lugar da página; com texto, já envia a pergunta. */
+export function abrirAssistente(pergunta?: unknown) {
+  window.dispatchEvent(new CustomEvent(EVENTO, { detail: typeof pergunta === "string" ? pergunta : "" }));
+}
+
 /** Transforma links internos (/imoveis/...) em links clicáveis. */
 function Texto({ content }: { content: string }) {
-  const parts = content.split(/(\/(?:imoveis\/[a-z0-9-]+|lp-empreendimentos|ara-entre-jardins))/g);
+  const parts = content.split(/(\/(?:imoveis\/[a-z0-9-]+|lp-empreendimentos|ara-entre-jardins|cidade-das-aguas|paraiso-das-araucarias))/g);
   return (
     <>
       {parts.map((part, i) =>
-        /^\/(imoveis\/|lp-empreendimentos|ara-entre-jardins)/.test(part) ? (
+        /^\/(imoveis\/|lp-empreendimentos$|ara-entre-jardins$|cidade-das-aguas$|paraiso-das-araucarias$)/.test(part) ? (
           <Link key={i} href={part} className="underline underline-offset-2">
-            ver imóvel
+            {part.startsWith("/imoveis/") ? "ver imóvel" : "ver página"}
           </Link>
         ) : (
           <span key={i}>{part}</span>
@@ -37,9 +64,11 @@ function Texto({ content }: { content: string }) {
   );
 }
 
-export function AssistenteChat() {
+export function AssistenteChat({ foco }: { foco?: Foco }) {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([BOAS_VINDAS]);
+  const [messages, setMessages] = useState<Message[]>([
+    foco ? { role: "assistant", content: POR_FOCO[foco].ola } : BOAS_VINDAS,
+  ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -59,7 +88,7 @@ export function AssistenteChat() {
       const res = await fetch("/api/assistente-imoveis", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ context: "site", messages: next.slice(1) }),
+        body: JSON.stringify({ context: foco ? "empreendimentos" : "site", foco, messages: next.slice(1) }),
       });
       const data = await res.json();
       setMessages([...next, { role: "assistant", content: data.answer }]);
@@ -76,6 +105,18 @@ export function AssistenteChat() {
     }
   }
 
+  const enviar = useRef(send);
+  enviar.current = send;
+  useEffect(() => {
+    const abrir = (ev: Event) => {
+      setOpen(true);
+      const pergunta = (ev as CustomEvent<string>).detail;
+      if (pergunta) enviar.current(pergunta);
+    };
+    window.addEventListener(EVENTO, abrir);
+    return () => window.removeEventListener(EVENTO, abrir);
+  }, []);
+
   const resumo = messages
     .filter((m) => m.role === "user")
     .map((m) => `- ${m.content}`)
@@ -88,11 +129,13 @@ export function AssistenteChat() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Abrir o Assistente de Soluções"
-          className="fixed bottom-3 left-3 sm:left-auto z-30 flex h-14 items-center gap-2 rounded-full bg-begeClaro px-4 text-oliva shadow-[0_12px_30px_rgba(58,55,43,0.25)] ring-1 ring-areia transition hover:bg-white sm:bottom-[6.25rem] sm:right-6"
+          className={`fixed z-30 flex h-14 items-center gap-2 rounded-full bg-begeClaro px-4 text-oliva shadow-[0_12px_30px_rgba(58,55,43,0.25)] ring-1 ring-areia transition hover:bg-white ${
+            foco ? "bottom-[5.5rem] right-5" : "bottom-3 left-3 sm:bottom-[6.25rem] sm:left-auto sm:right-6"
+          }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/simbolo.svg" alt="" className="h-7 w-auto" />
-          <span className="hidden text-[0.68rem] uppercase tracking-[0.18em] sm:inline">Assistente de Soluções</span>
+          <span className={`hidden text-[0.68rem] uppercase tracking-[0.18em] ${foco === "empreendimentos" ? "" : "sm:inline"}`}>Assistente de Soluções</span>
         </button>
       )}
 
@@ -137,7 +180,7 @@ export function AssistenteChat() {
 
             {messages.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
-                {SUGESTOES.map((s) => (
+                {(foco ? POR_FOCO[foco].sugestoes : SUGESTOES).map((s) => (
                   <button
                     key={s}
                     type="button"
