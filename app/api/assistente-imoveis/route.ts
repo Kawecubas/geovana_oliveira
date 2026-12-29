@@ -18,6 +18,8 @@ Tom de voz (brandbook da Geovana Oliveira):
 
 Regras:
 - Responda sempre em português do Brasil, em no máximo 3 parágrafos curtos.
+- Escreva em texto simples: sem markdown, asteriscos, tabelas, títulos ou emojis.
+- Escreva os endereços de página exatamente como informados, por exemplo /cidade-das-aguas.
 - Nunca invente preço, metragem, disponibilidade, condição de pagamento ou financiamento.
   Use apenas os dados informados abaixo; se não souber, diga que a Geovana confirma.
 - Procure entender o momento do cliente: morar, investir, segunda residência, família
@@ -133,9 +135,11 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL || "llama-3.1-8b-instant",
+        // Modelos da Groq são desligados com frequência: https://console.groq.com/docs/deprecations
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+        reasoning_effort: "low",
         temperature: 0.4,
-        max_tokens: 600,
+        max_completion_tokens: 1200,
         messages: [{ role: "system", content: system }, ...messages],
       }),
       signal: AbortSignal.timeout(25000),
