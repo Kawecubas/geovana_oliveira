@@ -142,13 +142,18 @@ export async function POST(req: Request) {
     });
 
     const data = await response.json();
+    if (!response.ok) {
+      // Aparece nos logs da Vercel; o visitante recebe só o convite para o WhatsApp.
+      console.error("[assistente] Groq respondeu", response.status, data?.error?.code, data?.error?.message);
+    }
 
     const answer =
       data?.choices?.[0]?.message?.content ||
       "Posso te ajudar melhor pelo WhatsApp com uma análise personalizada do seu perfil.";
 
     return NextResponse.json({ answer });
-  } catch {
+  } catch (erro) {
+    console.error("[assistente] falha:", erro instanceof Error ? erro.message : erro);
     return NextResponse.json(
       {
         answer:
