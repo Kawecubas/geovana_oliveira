@@ -26,45 +26,105 @@ model Lead {
 }
 
 model Property {
-  id              Int             @id @default(autoincrement())
-  title           String
-  slug            String          @unique
-  propertyType    String
-  category        String
-  status          String          @default("available")
-  city            String
-  neighborhood    String?
-  address         String?
-  price           Decimal?        @db.Decimal(12, 2)
-  area            Int?
-  bedrooms        Int?
-  suites          Int?
-  bathrooms       Int?
-  parkingSpaces   Int?
-  description     String?
-  highlights      String?
-  isFeatured      Boolean         @default(false)
-  isLuxury        Boolean         @default(false)
-  isLaunch        Boolean         @default(false)
-  crmCode         String?
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  id            Int      @id @default(autoincrement())
+  title         String
+  slug          String   @unique
+  propertyType  String
+  category      String
+  status        String   @default("available")
+  city          String
+  neighborhood  String?
+  address       String?
+  price         Decimal? @db.Decimal(12, 2)
+  area          Int?
+  bedrooms      Int?
+  suites        Int?
+  bathrooms     Int?
+  parkingSpaces Int?
+  description   String?
+  highlights    String?
+  isFeatured    Boolean  @default(false)
+  isLuxury      Boolean  @default(false)
+  isLaunch      Boolean  @default(false)
+  crmCode       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  images          PropertyImage[]
+  selections SelectionItem[]
+  images     PropertyImage[]
 
   @@map("properties")
 }
 
 model PropertyImage {
-  id          Int      @id @default(autoincrement())
-  propertyId  Int
-  url         String
-  alt         String?
-  order       Int      @default(0)
-  isCover     Boolean  @default(false)
-  createdAt   DateTime @default(now())
+  file       PhotoFile?
+  id         Int        @id @default(autoincrement())
+  propertyId Int
+  url        String
+  alt        String?
+  order      Int        @default(0)
+  isCover    Boolean    @default(false)
+  createdAt  DateTime   @default(now())
 
-  property    Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 
   @@map("property_images")
+}
+
+model Client {
+  id         Int         @id @default(autoincrement())
+  name       String
+  phone      String?
+  email      String?
+  notes      String?
+  selections Selection[]
+}
+
+model Selection {
+  legacyPath String?         @unique
+  id         Int             @id @default(autoincrement())
+  token      String          @unique @default(uuid())
+  clientId   Int
+  client     Client          @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  title      String
+  message    String
+  published  Boolean         @default(false)
+  items      SelectionItem[]
+}
+
+model SelectionItem {
+  selectionId Int
+  selection   Selection @relation(fields: [selectionId], references: [id], onDelete: Cascade)
+  propertyId  Int
+  property    Property  @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+  note        String
+  position    Int
+
+  @@id([selectionId, propertyId])
+}
+
+model Story {
+  id        Int     @id @default(autoincrement())
+  title     String
+  body      String
+  image     String?
+  published Boolean @default(false)
+}
+
+model PhotoFile {
+  id        String         @id @default(uuid())
+  data      Bytes
+  createdAt DateTime       @default(now())
+  imageId   Int?           @unique
+  image     PropertyImage? @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+}
+
+model Landing {
+  id        Int     @id @default(autoincrement())
+  title     String
+  href      String  @unique
+  position  Int     @default(0)
+  published Boolean @default(false)
 }

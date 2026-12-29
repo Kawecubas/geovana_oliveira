@@ -3,7 +3,7 @@ import { getRecommendedProperties } from "@/lib/properties";
 import { getWhatsappUrl } from "@/lib/site";
 
 export const metadata = {
-  title: "Busca Personalizada de Imóveis | Geovana de Oliveira Imóveis",
+  title: "Busca Personalizada de Imóveis | Geovana Oliveira",
   description:
     "Responda algumas perguntas e encontre imóveis de alto padrão, lançamentos e oportunidades compatíveis com seu perfil.",
 };
@@ -207,7 +207,7 @@ Valor máximo: ${
               <a
                 href={getWhatsappUrl(whatsappMessage)}
                 target="_blank"
-                className="rounded-full bg-ouro px-6 py-3 text-center font-semibold text-white shadow-soft transition hover:bg-ouroFosco"
+                className="rounded-full bg-ouro px-6 py-3 text-center font-semibold text-white shadow-soft transition hover:bg-cafe"
               >
                 Enviar busca para Geovana
               </a>
@@ -263,4 +263,4 @@ Valor máximo: ${
       </section>
     </main>
   );
-}
+}

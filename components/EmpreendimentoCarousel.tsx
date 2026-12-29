@@ -65,7 +65,7 @@ export function EmpreendimentoCarousel({
         <button
           type="button"
           onClick={previousImage}
-          className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1f2933] shadow-lg transition hover:bg-white"
+          className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-texto shadow-lg transition hover:bg-white"
           aria-label="Imagem anterior"
         >
           <ChevronLeft size={22} />
@@ -74,14 +74,14 @@ export function EmpreendimentoCarousel({
         <button
           type="button"
           onClick={nextImage}
-          className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1f2933] shadow-lg transition hover:bg-white"
+          className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-texto shadow-lg transition hover:bg-white"
           aria-label="Próxima imagem"
         >
           <ChevronRight size={22} />
         </button>
 
         <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-          <p className="text-sm uppercase tracking-[0.25em] text-[#d8c39a]">
+          <p className="text-sm uppercase tracking-[0.25em] text-champagne">
             Empreendimento
           </p>
 
@@ -108,7 +108,7 @@ export function EmpreendimentoCarousel({
             onClick={() => setCurrentIndex(index)}
             className={`h-20 w-28 shrink-0 overflow-hidden rounded-2xl border transition ${
               currentIndex === index
-                ? "border-[#a87945] ring-2 ring-[#a87945]/30"
+                ? "border-oliva ring-2 ring-oliva/30"
                 : "border-transparent opacity-70 hover:opacity-100"
             }`}
             aria-label={`Selecionar imagem ${index + 1} de ${title}`}

@@ -3,5 +3,6 @@ export default function LpEmpreendimentosLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  // Aplica a tipografia e o estilo da marca Geovana Oliveira nesta landing page.
+  return <div className="brand-site">{children}</div>;
 }

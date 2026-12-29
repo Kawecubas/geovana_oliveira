@@ -1,0 +1,84 @@
+.panel {
+  padding-inline: 5%;
+  color: #45472f;
+  overflow-wrap: anywhere;
+}
+.panel.max-w-sm {
+  max-width: 540px;
+}
+.panel h1 {
+  font: 500 clamp(32px, 5vw, 52px) var(--font-cormorant);
+  margin: 24px 0;
+}
+.panel nav,
+.panel article {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #dcd6c8;
+  padding: 16px 0;
+}
+.panel :is(button, a) {
+  padding: 10px 14px;
+  cursor: pointer;
+  display: inline-block;
+}
+.panel :is(button, a):hover {
+  background: #e6e0d2;
+  color: #45472f;
+}
+.panel .primary {
+  background: #55583a;
+  color: white;
+  border-radius: 4px;
+}
+.panel :is(input:not([type="checkbox"], [type="hidden"]), textarea, select) {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 1px solid #ccc8ba;
+  padding: 12px;
+  margin: 7px 0 16px;
+  border-radius: 4px;
+}
+.panel fieldset {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  background: #efebe2;
+  padding: 5%;
+}
+.panel button:disabled {
+  opacity: 0.6;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 175px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.photo-grid > div {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: center;
+  font-size: 14px;
+}
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.panel .photo-grid button,
+.photo-grid strong {
+  display: inline-block;
+  padding: 9px;
+}
+.panel input[type="file"]::file-selector-button {
+  background: #55583a;
+  color: white;
+  padding: 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 12px;
+}

@@ -17,13 +17,13 @@ export default function Page() {
           {items.map((item, index) => (
             <div
               key={item}
-              className="rounded-3xl border border-[#D7C4A5] bg-begeClaro p-7 shadow-sm"
+              className="rounded-3xl border border-[#DCD6C8] bg-begeClaro p-7 shadow-sm"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cafe text-ouro">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cafe text-begeClaro">
                 {index + 1}
               </span>
               <h2 className="mt-5 text-2xl font-semibold">{item}</h2>
-              <p className="mt-3 leading-7 text-[#5C4534]">
+              <p className="mt-3 leading-7 text-[#5E5A4B]">
                 Atendimento com olhar consultivo, linguagem clara e foco em
                 uma experiência imobiliária mais segura e personalizada.
               </p>

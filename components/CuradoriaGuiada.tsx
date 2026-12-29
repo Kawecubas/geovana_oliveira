@@ -40,7 +40,7 @@ export function Etapas({ passo }: { passo: 1 | 2 | 3 }) {
           >
             <span
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold sm:h-8 sm:w-8 ${
-                ativa ? "bg-[#A9823F] text-begeClaro" : feita ? "bg-cafe text-champagne" : "bg-bege text-ouroFosco"
+                ativa ? "bg-[#7E604B] text-begeClaro" : feita ? "bg-cafe text-champagne" : "bg-bege text-ouroFosco"
               }`}
             >
               {feita ? "✓" : e.n}
@@ -78,11 +78,11 @@ export function CuradoriaGuiada({ nomeCentro, basePath }: Props) {
               {total} imóveis · {totalAbaixo} abaixo de R$ 2 mi
             </span>
           </div>
-          <div className="mx-auto h-5 w-0.5 bg-[#A9823F]" />
-          <ul className="relative ml-4 border-l-2 border-[#A9823F] pl-0">
+          <div className="mx-auto h-5 w-0.5 bg-[#7E604B]" />
+          <ul className="relative ml-4 border-l-2 border-[#7E604B] pl-0">
             {ramos.map((r, idx) => (
               <li key={r.slug} className={`relative pl-6 ${idx === ramos.length - 1 ? "pb-0" : "pb-3"}`}>
-                <span className="absolute left-0 top-8 h-0.5 w-6 bg-[#A9823F]" aria-hidden />
+                <span className="absolute left-0 top-8 h-0.5 w-6 bg-[#7E604B]" aria-hidden />
                 {idx === ramos.length - 1 && (
                   <span className="absolute -left-[2px] top-[34px] bottom-0 w-[3px] bg-bege" aria-hidden />
                 )}
@@ -101,7 +101,7 @@ export function CuradoriaGuiada({ nomeCentro, basePath }: Props) {
                   </span>
                   <span className="flex shrink-0 flex-col items-end gap-1">
                     {r.abaixo2mi > 0 && (
-                      <span className="rounded-full bg-[#A9823F] px-2 py-0.5 text-[10px] font-semibold uppercase text-begeClaro">
+                      <span className="rounded-full bg-[#7E604B] px-2 py-0.5 text-[10px] font-semibold uppercase text-begeClaro">
                         {r.abaixo2mi} &lt; R$ 2 mi
                       </span>
                     )}
@@ -122,19 +122,19 @@ export function CuradoriaGuiada({ nomeCentro, basePath }: Props) {
                   key={`l-${r.slug}`}
                   d={`M ${CX} ${CY} Q ${(CX + x) / 2} ${(CY + y) / 2 - 18} ${x} ${y}`}
                   fill="none"
-                  stroke="#D8C9B2"
+                  stroke="#DCD6C8"
                   strokeWidth={2.5}
                 />
               ))}
-              <circle cx={CX} cy={CY} r={96} fill="#2B1E17" />
-              <circle cx={CX} cy={CY} r={105} fill="none" stroke="#A9823F" strokeWidth={2} strokeDasharray="4 6" />
-              <text x={CX} y={CY - 14} textAnchor="middle" fill="#D8C39A" fontSize={14} fontWeight={600} letterSpacing={2}>
+              <circle cx={CX} cy={CY} r={96} fill="#3A372B" />
+              <circle cx={CX} cy={CY} r={105} fill="none" stroke="#7E604B" strokeWidth={2} strokeDasharray="4 6" />
+              <text x={CX} y={CY - 14} textAnchor="middle" fill="#E6E0D2" fontSize={14} fontWeight={600} letterSpacing={2}>
                 CURADORIA
               </text>
-              <text x={CX} y={CY + 12} textAnchor="middle" fill="#FFFDF8" fontSize={28} fontWeight={600}>
+              <text x={CX} y={CY + 12} textAnchor="middle" fill="#F7F7F3" fontSize={28} fontWeight={600}>
                 {nomeCentro}
               </text>
-              <text x={CX} y={CY + 40} textAnchor="middle" fill="#CDBFA9" fontSize={15}>
+              <text x={CX} y={CY + 40} textAnchor="middle" fill="#CFC9BA" fontSize={15}>
                 {total} imóveis · {ramos.length} bairros
               </text>
               {posicoes.map(({ r, x, y }) => (
@@ -146,20 +146,20 @@ export function CuradoriaGuiada({ nomeCentro, basePath }: Props) {
                       width={NO_W}
                       height={NO_H}
                       rx={18}
-                      fill="#FFFDF8"
-                      stroke="#E2D5C1"
+                      fill="#F7F7F3"
+                      stroke="#E6E0D2"
                       strokeWidth={2}
                     />
-                    <text x={x} y={y - 6} textAnchor="middle" fontSize={23} fontWeight={600} fill="#2B1E17">
+                    <text x={x} y={y - 6} textAnchor="middle" fontSize={23} fontWeight={600} fill="#3A372B">
                       {r.bairro}
                     </text>
-                    <text x={x} y={y + 22} textAnchor="middle" fontSize={16} fill="#6F6258">
+                    <text x={x} y={y + 22} textAnchor="middle" fontSize={16} fill="#6B6758">
                       {r.itens.length} {r.itens.length === 1 ? "imóvel" : "imóveis"} · desde {moedaCurta(r.min)}
                     </text>
                     {r.abaixo2mi > 0 && (
                       <g>
-                        <circle cx={x + NO_W / 2 - 6} cy={y - NO_H / 2 + 4} r={15} fill="#A9823F" />
-                        <text x={x + NO_W / 2 - 6} y={y - NO_H / 2 + 9} textAnchor="middle" fontSize={15} fontWeight={700} fill="#FFFDF8">
+                        <circle cx={x + NO_W / 2 - 6} cy={y - NO_H / 2 + 4} r={15} fill="#7E604B" />
+                        <text x={x + NO_W / 2 - 6} y={y - NO_H / 2 + 9} textAnchor="middle" fontSize={15} fontWeight={700} fill="#F7F7F3">
                           {r.abaixo2mi}
                         </text>
                       </g>

@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import type { CSSProperties } from "react";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-ara-serif",
-  display: "swap",
-});
-
-const sans = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-ara-sans",
-  display: "swap",
-});
+// Usa as fontes da marca Geovana Oliveira (carregadas no layout raiz):
+// Cormorant Garamond para títulos e Akzidenz Grotesk para textos.
+const fontes = {
+  "--font-ara-serif": "var(--font-cormorant), Georgia, serif",
+  "--font-ara-sans": "var(--font-akzidenz), \"Helvetica Neue\", Arial, sans-serif",
+} as CSSProperties;
 
 export const metadata: Metadata = {
-  title: "ARA Entre Jardins | Casa de campo em Campo Alegre, SC | Geovana de Oliveira Imóveis",
+  title: "ARA Entre Jardins | Casa de campo em Campo Alegre, SC | Geovana Oliveira",
   description:
     "Sua casa no campo. Outro ritmo. Residência de alto padrão em Campo Alegre (SC), mobiliada e pronta para viver, com participação a partir de 1/8 e escritura da sua fração.",
+  icons: { icon: "/brand/simbolo.svg" },
   openGraph: {
     title: "ARA Entre Jardins | Campo Alegre, SC",
     description:
@@ -31,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function AraLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${serif.variable} ${sans.variable}`}>{children}</div>;
+  return <div style={fontes}>{children}</div>;
 }

@@ -141,7 +141,7 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
       const ativa = e.id === escolaId;
       const icone = L.divIcon({
         className: "",
-        html: `<div style="width:${ativa ? 34 : 28}px;height:${ativa ? 34 : 28}px;border-radius:9999px;background:${ativa ? "#A9823F" : "#D8C39A"};border:3px solid #FFFDF8;box-shadow:0 4px 12px rgba(43,30,23,.35);display:flex;align-items:center;justify-content:center;font:700 13px Inter,Arial,sans-serif;color:#2B1E17">E</div>`,
+        html: `<div style="width:${ativa ? 34 : 28}px;height:${ativa ? 34 : 28}px;border-radius:9999px;background:${ativa ? "#7E604B" : "#E6E0D2"};border:3px solid #F7F7F3;box-shadow:0 4px 12px rgba(58,55,43,.35);display:flex;align-items:center;justify-content:center;font:700 13px Inter,Arial,sans-serif;color:#3A372B">E</div>`,
         iconSize: [ativa ? 34 : 28, ativa ? 34 : 28],
         iconAnchor: [ativa ? 17 : 14, ativa ? 17 : 14],
       });
@@ -153,9 +153,9 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
       if (ativa) {
         L.circle([e.lat, e.lng], {
           radius: distMax,
-          color: "#A9823F",
+          color: "#7E604B",
           weight: 2,
-          fillColor: "#D8C39A",
+          fillColor: "#E6E0D2",
           fillOpacity: 0.15,
         }).addTo(camadaEscolas.current);
       }
@@ -165,7 +165,7 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
     lista.forEach((i) => {
       const icone = L.divIcon({
         className: "",
-        html: `<div style="background:${i.preco < VALOR_DESTAQUE ? "#A9823F" : "#4B3428"};color:#FFFDF8;border:2px solid #FFFDF8;border-radius:9999px;padding:4px 10px;font:600 12px Inter,Arial,sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(43,30,23,.35)">${(i.preco / 1_000_000).toFixed(2).replace(".", ",")} mi</div>`,
+        html: `<div style="background:${i.preco < VALOR_DESTAQUE ? "#7E604B" : "#5B5D43"};color:#F7F7F3;border:2px solid #F7F7F3;border-radius:9999px;padding:4px 10px;font:600 12px Inter,Arial,sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(58,55,43,.35)">${(i.preco / 1_000_000).toFixed(2).replace(".", ",")} mi</div>`,
         iconSize: [72, 26],
         iconAnchor: [36, 13],
       });
@@ -175,7 +175,7 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
           : `${distTexto(i.escolaMaisProxima.distancia)} do ${i.escolaMaisProxima.nome}`;
       const m = L.marker([i.lat, i.lng], { icon: icone, zIndexOffset: 1000 })
         .bindPopup(
-          `<div style="width:220px"><img src="${i.foto}" alt="${i.titulo}" style="width:220px;height:130px;object-fit:cover;border-radius:10px"/><div style="margin-top:8px;font:600 15px Inter,Arial,sans-serif">${i.titulo}</div><div style="font:13px Inter,Arial,sans-serif;color:#6F6258">${i.tipo} · ${i.bairro}</div><div style="margin-top:4px;font:700 15px Inter,Arial,sans-serif">${moeda(i.preco)}</div>${i.preco < VALOR_DESTAQUE ? '<div style="display:inline-block;margin-top:4px;background:#A9823F;color:#FFFDF8;border-radius:9999px;padding:2px 8px;font:600 11px Inter,Arial,sans-serif">Abaixo de R$ 2 mi</div>' : ""}<div style="font:13px Inter,Arial,sans-serif">${i.area} m² · ${i.dormitorios} dorm. (${i.suites} suítes) · ${i.vagas} vagas</div><div style="margin-top:4px;font:12px Inter,Arial,sans-serif;color:#6F6258">${distTxt} (linha reta)</div><button type="button" onclick="window.dispatchEvent(new CustomEvent('curadoria:detalhes',{detail:'${i.codigo}'}))" style="display:block;margin-top:8px;padding:6px 12px;border:0;border-radius:9999px;background:#2B1E17;color:#D8C39A;font:600 13px Inter,Arial,sans-serif;cursor:pointer">Ver fotos e arredores</button></div>`
+          `<div style="width:220px"><img src="${i.foto}" alt="${i.titulo}" style="width:220px;height:130px;object-fit:cover;border-radius:10px"/><div style="margin-top:8px;font:600 15px Inter,Arial,sans-serif">${i.titulo}</div><div style="font:13px Inter,Arial,sans-serif;color:#6B6758">${i.tipo} · ${i.bairro}</div><div style="margin-top:4px;font:700 15px Inter,Arial,sans-serif">${moeda(i.preco)}</div>${i.preco < VALOR_DESTAQUE ? '<div style="display:inline-block;margin-top:4px;background:#7E604B;color:#F7F7F3;border-radius:9999px;padding:2px 8px;font:600 11px Inter,Arial,sans-serif">Abaixo de R$ 2 mi</div>' : ""}<div style="font:13px Inter,Arial,sans-serif">${i.area} m² · ${i.dormitorios} dorm. (${i.suites} suítes) · ${i.vagas} vagas</div><div style="margin-top:4px;font:12px Inter,Arial,sans-serif;color:#6B6758">${distTxt} (linha reta)</div><button type="button" onclick="window.dispatchEvent(new CustomEvent('curadoria:detalhes',{detail:'${i.codigo}'}))" style="display:block;margin-top:8px;padding:6px 12px;border:0;border-radius:9999px;background:#3A372B;color:#E6E0D2;font:600 13px Inter,Arial,sans-serif;cursor:pointer">Ver fotos e arredores</button></div>`
         )
         .addTo(camadaImoveis.current);
       marcadores.current[i.codigo] = m;
@@ -292,7 +292,7 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
             <label className="flex cursor-pointer items-center gap-2 rounded-full border border-ouroFosco/60 bg-champagne/40 px-4 py-2 text-sm font-semibold text-cafe">
               <input
                 type="checkbox"
-                className="h-4 w-4 accent-[#A9823F]"
+                className="h-4 w-4 accent-[#7E604B]"
                 checked={soDestaque}
                 onChange={(e) => setSoDestaque(e.target.checked)}
               />
@@ -326,7 +326,7 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
               </p>
             )}
             <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="rounded-full bg-[#A9823F] px-3 py-1 text-begeClaro shadow-soft">Abaixo de R$ 2 mi</span>
+              <span className="rounded-full bg-[#7E604B] px-3 py-1 text-begeClaro shadow-soft">Abaixo de R$ 2 mi</span>
               <span className="rounded-full bg-marrom px-3 py-1 text-begeClaro shadow-soft">Imóvel (preço)</span>
               <span className="rounded-full bg-champagne px-3 py-1 text-cafe shadow-soft">E · Colégio</span>
             </div>
@@ -347,13 +347,13 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
               <article
                 key={i.codigo}
                 className={`relative flex flex-col overflow-hidden rounded-[1.5rem] bg-begeClaro shadow-soft ${
-                  destaque ? "ring-2 ring-[#A9823F]" : ""
+                  destaque ? "ring-2 ring-[#7E604B]" : ""
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={i.foto} alt={i.titulo} loading="lazy" className="h-48 w-full object-cover" />
                 {destaque && (
-                  <span className="absolute left-3 top-3 rounded-full bg-[#A9823F] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-begeClaro shadow-soft">
+                  <span className="absolute left-3 top-3 rounded-full bg-[#7E604B] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-begeClaro shadow-soft">
                     Abaixo de R$ 2 mi
                   </span>
                 )}
@@ -375,7 +375,7 @@ export function MapaImoveisEscolas({ bairroSelecionado, onBairroChange }: MapaPr
                   <div className="mt-auto flex flex-wrap gap-2 pt-3">
                     <button
                       onClick={() => abrirDetalhesImovel(i.codigo)}
-                      className="rounded-full bg-ouroFosco px-4 py-2 text-sm font-semibold text-begeClaro hover:bg-[#8A6A2F]"
+                      className="rounded-full bg-ouroFosco px-4 py-2 text-sm font-semibold text-begeClaro hover:bg-[#7E604B]"
                     >
                       Ver imóvel
                     </button>

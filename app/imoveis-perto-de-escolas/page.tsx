@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PaginaImoveisEscolas } from "@/components/PaginaImoveisEscolas";
 
 export const metadata: Metadata = {
-  title: "Imóveis perto das melhores escolas de Joinville | Geovana de Oliveira Imóveis",
+  title: "Imóveis perto das melhores escolas de Joinville | Geovana Oliveira",
   description:
     "Mapa de apartamentos e casas de alto padrão em Joinville com a distância até Bonja, Positivo, Santos Anjos, Coree e outros colégios particulares.",
 };

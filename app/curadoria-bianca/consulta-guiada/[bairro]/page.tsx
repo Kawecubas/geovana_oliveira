@@ -14,7 +14,7 @@ export function generateMetadata({ params }: { params: { bairro: string } }): Me
   const ramo = ramoPorSlug(params.bairro);
   return {
     robots: { index: false, follow: false },
-    title: `${ramo?.bairro ?? "Bairro"} · Consulta guiada para a Bianca | Geovana de Oliveira Imóveis`,
+    title: `${ramo?.bairro ?? "Bairro"} · Consulta guiada para a Bianca | Geovana Oliveira`,
   };
 }
 

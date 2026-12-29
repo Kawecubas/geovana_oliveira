@@ -1,163 +1,134 @@
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { getPropertyBySlug } from "@/lib/properties";
-import { LeadForm } from "@/components/LeadForm";
 import { getWhatsappUrl } from "@/lib/site";
+import { GaleriaFotos } from "@/components/GaleriaFotos";
+import { dadosCapa } from "@/components/CapaImovel";
+import { PropertyActions } from "@/components/PropertyActions";
+import { Cards } from "@/components/Catalogo";
+import { prisma } from "@/lib/prisma";
+import { publicado, retirados } from "@/lib/retirados";
+import { LeadForm } from "@/components/LeadForm";
 
-type PropertyPageProps = {
-  params: {
-    slug: string;
+export const dynamic = "force-dynamic";
+type Props = { params: { slug: string } };
+const load = cache(async (slug: string) => {
+  const p = await getPropertyBySlug(slug);
+  if (!p || p.status !== "available" || retirados.includes(p.slug)) notFound();
+  return p;
+});
+export async function generateMetadata({ params }: Props) {
+  const p = await load(params.slug);
+  return {
+    title: p.title + " | " + p.city + " | Geovana Oliveira",
+    description: p.description?.slice(0, 160) || p.title,
   };
-};
-
-function formatPrice(price: any) {
-  if (!price) return "Valor sob consulta";
-
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(Number(price));
 }
-
-export default async function PropertyPage({ params }: PropertyPageProps) {
-  const property = await getPropertyBySlug(params.slug);
-
-  if (!property) {
-    notFound();
-  }
-
-  const cover = property.images.find((image) => image.isCover) || property.images[0];
-
+export default async function Page({ params }: Props) {
+  const p = await load(params.slug);
+  const photos = p.images.map((i) => i.url);
+  const location = [p.neighborhood, p.city, "SC"].filter(Boolean).join(", ");
+  const specs = [
+    p.area && p.area + " m²",
+    p.bedrooms && p.bedrooms + " quartos",
+    p.suites && p.suites + " suíte(s)",
+    p.bathrooms && p.bathrooms + " banheiro(s)",
+    p.parkingSpaces && p.parkingSpaces + " vaga(s)",
+  ].filter(Boolean);
+  const similar = await prisma.property.findMany({
+    where: {
+      id: { not: p.id },
+      ...publicado,
+      OR: [{ city: p.city }, { propertyType: p.propertyType }],
+    },
+    include: { images: { take: 1, orderBy: { order: "asc" } } },
+    take: 3,
+  });
   return (
-    <main className="bg-bege text-cafe">
-      <section className="bg-cafe px-6 py-16 text-begeClaro lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-ouro">
-            {property.category}
-          </p>
-
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold md:text-6xl">
-            {property.title}
-          </h1>
-
-          <p className="mt-5 text-lg text-bege/80">
-            {property.neighborhood ? `${property.neighborhood} • ` : ""}
-            {property.city}
-          </p>
-
-          <p className="mt-5 text-3xl font-semibold text-ouro">
-            {formatPrice(property.price)}
-          </p>
-        </div>
-      </section>
-
-      {cover && (
-        <section
-          className="h-[520px] bg-cover bg-center"
-          style={{
-            backgroundImage: `linear-gradient(rgba(42,28,20,.10),rgba(42,28,20,.35)),url('${cover.url}')`,
-          }}
+    <main className="wrap showcase">
+      <PropertyActions slug={p.slug} />
+      {!!photos.length && (
+        <GaleriaFotos
+          codigo={p.slug}
+          fotoPrincipal={photos[0]}
+          titulo={p.title}
+          imagens={photos}
+          altura="h-[28rem] md:h-[600px]"
+          capa={dadosCapa({
+            local: [p.neighborhood, p.city].filter(Boolean).join(" · "),
+            area: p.area,
+            quartos: p.bedrooms,
+            suites: p.suites,
+            vagas: p.parkingSpaces,
+            banheiros: p.bathrooms,
+          })}
         />
       )}
-
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:px-10">
+      <div className="mt-10 flex justify-between flex-wrap gap-4">
         <div>
-          <div className="grid gap-4 rounded-[2rem] bg-begeClaro p-6 shadow-lg md:grid-cols-4">
-            {property.area && (
-              <div>
-                <p className="text-sm text-[#8A6A3D]">Área</p>
-                <p className="text-xl font-semibold">{property.area} m²</p>
-              </div>
-            )}
-
-            {property.bedrooms && (
-              <div>
-                <p className="text-sm text-[#8A6A3D]">Quartos</p>
-                <p className="text-xl font-semibold">{property.bedrooms}</p>
-              </div>
-            )}
-
-            {property.suites && (
-              <div>
-                <p className="text-sm text-[#8A6A3D]">Suítes</p>
-                <p className="text-xl font-semibold">{property.suites}</p>
-              </div>
-            )}
-
-            {property.parkingSpaces && (
-              <div>
-                <p className="text-sm text-[#8A6A3D]">Vagas</p>
-                <p className="text-xl font-semibold">{property.parkingSpaces}</p>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-10">
-            <h2 className="text-3xl font-semibold">Sobre o imóvel</h2>
-            <p className="mt-5 whitespace-pre-line text-lg leading-8 text-[#5C4534]">
-              {property.description}
-            </p>
-          </div>
-
-          {property.highlights && (
-            <div className="mt-10">
-              <h2 className="text-3xl font-semibold">Diferenciais</h2>
-              <div className="mt-5 grid gap-3 md:grid-cols-2">
-                {property.highlights.split(";").map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-2xl bg-begeClaro px-5 py-4 font-medium shadow-sm"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {property.images.length > 1 && (
-            <div className="mt-10">
-              <h2 className="text-3xl font-semibold">Galeria</h2>
-              <div className="mt-5 grid gap-4 md:grid-cols-2">
-                {property.images.map((image) => (
-                  <div
-                    key={image.id}
-                    className="h-72 rounded-3xl bg-cover bg-center shadow-lg"
-                    style={{
-                      backgroundImage: `url('${image.url}')`,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <aside className="h-fit rounded-[2rem] bg-[#8A6A3D] p-6 text-begeClaro shadow-xl">
-          <h2 className="text-2xl font-semibold">
-            Tenho interesse neste imóvel
-          </h2>
-
-          <p className="mt-3 leading-7 text-begeClaro/85">
-            Envie seus dados ou fale diretamente com a Geovana para receber
-            atendimento personalizado sobre este imóvel.
+          <p>
+            {location} · {p.category}
           </p>
-
+          <h1>{p.title}</h1>
+        </div>
+        <p className="font-serif text-3xl">
+          {Number(p.price)
+            ? Number(p.price).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL",
+              })
+            : "Sob consulta"}
+        </p>
+      </div>
+      {!!specs.length && (
+        <p className="border-y border-areia py-4 text-lg">
+          {specs.join("　·　")}
+        </p>
+      )}
+      <section className="grid md:grid-cols-[1.5fr_1fr] gap-10 my-12">
+        <div>
+          <h2>Sobre o imóvel</h2>
+          <p className="whitespace-pre-line">{p.description}</p>
           <a
-            href={getWhatsappUrl(`Olá, Geovana. Tenho interesse no imóvel: ${property.title}`)}
-            target="_blank"
-            className="mt-5 inline-flex w-full justify-center rounded-full bg-cafe px-6 py-4 font-semibold text-ouro transition hover:bg-marrom"
+            className="olive mt-8"
+            href={getWhatsappUrl(
+              "Olá, Geovana! Quero agendar uma visita ao imóvel " +
+                p.title +
+                " (ref. " +
+                p.id +
+                ").",
+            )}
           >
-            Chamar no WhatsApp
+            Agendar uma visita
           </a>
-
-          <div className="mt-6">
-            <LeadForm
-              sourcePage={`imovel-${property.slug}`}
-              interest={property.title}
-            />
-          </div>
-        </aside>
+        </div>
+        <div>
+          <p>Localização aproximada</p>
+          <iframe
+            title="Localização aproximada"
+            loading="lazy"
+            className="w-full h-64 my-4"
+            src={
+              "https://maps.google.com/maps?output=embed&z=14&q=" +
+              encodeURIComponent(location)
+            }
+          />
+          <p className="whitespace-pre-line">{p.highlights}</p>
+        </div>
       </section>
+      <details className="mb-10">
+        <summary className="cursor-pointer">Prefiro receber um contato</summary>
+        <LeadForm sourcePage={"/imoveis/" + p.slug} />
+      </details>
+      {!!similar.length && (
+        <>
+          <h2>Imóveis semelhantes</h2>
+          <Cards list={similar} />
+        </>
+      )}
+      <a className="olive mt-8" href="/imoveis">
+        Ver todos os imóveis
+      </a>
     </main>
   );
 }

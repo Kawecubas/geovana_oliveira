@@ -1,6 +1,14 @@
 export const siteConfig = {
-  name: "Geovana de Oliveira Imóveis",
+  name: "Geovana Oliveira Curadoria Imobiliária",
   shortName: "Geovana Oliveira",
+  tagline: "Curadoria imobiliária",
+  positioning:
+    "A corretora de confiança da família, com uma curadoria personalizada de imóveis em Joinville, Campo Alegre e Litoral Norte SC.",
+  email: "geovana@geooliveiraimoveis.com.br",
+  domain: "geooliveiraimoveis.com.br",
+  instagram: "https://www.instagram.com/geovanaoliveiraimoveis",
+  instagramHandle: "@geovanaoliveiraimoveis",
+  regions: ["Joinville", "Campo Alegre", "Litoral Norte SC"],
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5547988174802",
   whatsappMessage:
     "Olá, Geovana. Gostaria de receber uma curadoria personalizada de imóveis.",

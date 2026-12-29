@@ -1,39 +1,55 @@
 @import "tailwindcss";
 
+/*
+ * Paleta do brandbook Geovana Oliveira — Curadoria Imobiliária.
+ * Os nomes antigos (cafe, ouro, champagne...) foram mantidos para que todas
+ * as páginas existentes passem a usar a nova identidade sem quebrar classes.
+ *
+ *  oliva profunda  #45472F  -> cafe       (textos fortes, seções escuras)
+ *  oliva marca     #5B5D43  -> marrom / oliva
+ *  terra           #8E795E  -> marromSuave
+ *  areia clara     #E6E0D2  -> champagne  (texto sobre fundo escuro)
+ *  terracota       #9C7B63  -> ouro       (rótulos e detalhes)
+ *  off-white       #F7F7F3  -> begeClaro
+ */
 @theme {
-  --color-cafe: #2b1e17;
-  --color-marrom: #4b3428;
-  --color-marromSuave: #7a5e4a;
-  --color-champagne: #d8c39a;
-  --color-ouro: #b99655;
-  --color-ouroFosco: #a9823f;
-  --color-bege: #f4efe7;
-  --color-begeClaro: #fffdf8;
-  --color-areia: #d7c8b8;
-  --color-oliva: #3f4735;
-  --color-olivaClaro: #68725a;
-  --color-texto: #2b1e17;
-  --color-textoSuave: #6f6258;
-  --shadow-premium: 0 24px 80px rgba(43, 30, 23, 0.16);
-  --shadow-card: 0 18px 45px rgba(43, 30, 23, 0.10);
-  --shadow-soft: 0 10px 28px rgba(43, 30, 23, 0.08);
-  --radius-premium: 2rem;
-}
+  --color-cafe: #45472f;
+  --color-marrom: #5b5d43;
+  --color-marromSuave: #8e795e;
+  --color-champagne: #e6e0d2;
+  --color-ouro: #9c7b63;
+  --color-ouroFosco: #7e604b;
+  --color-bege: #efebe2;
+  --color-begeClaro: #f7f7f3;
+  --color-areia: #dcd6c8;
+  --color-oliva: #5b5d43;
+  --color-olivaClaro: #8a8c6e;
+  --color-salvia: #afad91;
+  --color-texto: #3a372b;
+  --color-textoSuave: #6b6758;
 
+  --font-sans: var(--font-akzidenz, "Helvetica Neue"), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cormorant, "Cormorant Garamond"), Georgia, serif;
+  --font-serif: var(--font-cormorant, "Cormorant Garamond"), Georgia, serif;
+
+  --shadow-premium: 0 24px 80px rgba(58, 55, 43, 0.14);
+  --shadow-card: 0 18px 45px rgba(58, 55, 43, 0.08);
+  --shadow-soft: 0 10px 28px rgba(58, 55, 43, 0.06);
+  --radius-premium: 0.25rem;
+}
 
 :root {
   color-scheme: light;
-
-  --color-cafe: #2b1e17;
-  --color-marrom: #4b3428;
-  --color-champagne: #d8c39a;
-  --color-ouro: #b99655;
-  --color-bege: #f4efe7;
-  --color-bege-claro: #fffdf8;
-  --color-areia: #d7c8b8;
-  --color-oliva: #3f4735;
-  --color-texto: #2b1e17;
-  --color-texto-suave: #6f6258;
+  --color-cafe: #45472f;
+  --color-marrom: #5b5d43;
+  --color-champagne: #e6e0d2;
+  --color-ouro: #9c7b63;
+  --color-bege: #efebe2;
+  --color-bege-claro: #f7f7f3;
+  --color-areia: #dcd6c8;
+  --color-oliva: #5b5d43;
+  --color-texto: #3a372b;
+  --color-texto-suave: #6b6758;
 }
 
 * {
@@ -42,19 +58,24 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-bege);
+  background: var(--color-bege-claro);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(216, 195, 154, 0.20), transparent 34rem),
-    radial-gradient(circle at bottom right, rgba(63, 71, 53, 0.10), transparent 34rem),
-    linear-gradient(180deg, #fffdf8 0%, #f4efe7 48%, #eee2d2 100%);
+  overflow-x: hidden;
+  background: var(--color-bege-claro);
   color: var(--color-texto);
-  font-family: Inter, Arial, sans-serif;
-  text-rendering: geometricPrecision;
+  font-family: Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 a {
@@ -69,32 +90,158 @@ select {
 }
 
 ::selection {
-  background: var(--color-champagne);
-  color: var(--color-cafe);
+  background: var(--color-oliva);
+  color: var(--color-bege-claro);
 }
 
-::-webkit-scrollbar {
-  width: 10px;
+/* ------------------------------------------------------------------ */
+/* Identidade aplicada às páginas do site (as landing pages dos        */
+/* empreendimentos ficam fora, com a identidade própria de cada um).   */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+.brand-site {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background: var(--color-bege-claro);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bege);
+.brand-site h1,
+.brand-site h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-marrom);
+.brand-site h3,
+.brand-site h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+}
+
+@layer components {
+/* Destaque em itálico, como nos posts do brandbook ("eu cuido da sua busca") */
+.brand-site em,
+.brand-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.brand-site h1 em,
+.brand-site h2 em {
+  font-size: 1.08em;
+}
+
+.brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--color-ouro);
+}
+
+.brand-eyebrow::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.brand-eyebrow-center::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.95rem 1.75rem;
   border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-align: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.btn-primary {
+  background: var(--color-oliva);
+  color: var(--color-bege-claro);
+}
+
+.btn-primary:hover {
   background: var(--color-cafe);
 }
 
+.btn-light {
+  background: var(--color-bege-claro);
+  color: var(--color-cafe);
+}
+
+.btn-light:hover {
+  background: var(--color-champagne);
+}
+
+.btn-outline {
+  border: 1px solid currentColor;
+  color: inherit;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-outline-dark {
+  border: 1px solid var(--color-oliva);
+  color: var(--color-oliva);
+}
+
+.btn-outline-dark:hover {
+  background: var(--color-oliva);
+  color: var(--color-bege-claro);
+}
+
+/* Classes utilitárias antigas mantidas por compatibilidade */
 .premium-section {
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
-  padding: 5rem 1.5rem;
+  padding: 4rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .premium-section {
+    padding: 5rem 2rem;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -105,45 +252,42 @@ select {
 }
 
 .premium-eyebrow {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.32em;
   color: var(--color-ouro);
 }
 
 .premium-title {
-  font-size: 2.25rem;
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: 2rem;
+  line-height: 1.12;
   color: var(--color-cafe);
 }
 
 @media (min-width: 768px) {
   .premium-title {
-    font-size: 3.75rem;
+    font-size: 3.25rem;
   }
 }
 
 .premium-subtitle {
   margin-top: 1.25rem;
   max-width: 42rem;
-  font-size: 1.125rem;
-  line-height: 2rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
   color: var(--color-texto-suave);
 }
 
 .premium-card {
-  border-radius: 2rem;
-  border: 1px solid rgba(215, 200, 184, 0.7);
-  background: var(--color-bege-claro);
-  box-shadow: 0 18px 45px rgba(43, 30, 23, 0.08);
-  transition: all 0.3s ease;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-areia);
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .premium-card:hover {
   transform: translateY(-0.25rem);
-  box-shadow: 0 24px 70px rgba(43, 30, 23, 0.14);
+  box-shadow: 0 24px 60px rgba(58, 55, 43, 0.1);
 }
 
 .premium-button {
@@ -151,17 +295,17 @@ select {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: var(--color-ouro);
+  background: var(--color-oliva);
   padding: 1rem 1.75rem;
-  font-weight: 600;
-  color: white;
-  box-shadow: 0 12px 30px rgba(43, 30, 23, 0.12);
-  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-bege-claro);
+  transition: background-color 0.3s ease;
 }
 
 .premium-button:hover {
-  background: #9f7d3e;
-  box-shadow: 0 18px 45px rgba(43, 30, 23, 0.16);
+  background: var(--color-cafe);
 }
 
 .premium-button-dark {
@@ -171,10 +315,11 @@ select {
   border-radius: 999px;
   background: var(--color-cafe);
   padding: 1rem 1.75rem;
-  font-weight: 600;
-  color: var(--color-champagne);
-  box-shadow: 0 12px 30px rgba(43, 30, 23, 0.12);
-  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-bege-claro);
+  transition: background-color 0.3s ease;
 }
 
 .premium-button-dark:hover {
@@ -186,9 +331,11 @@ select {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(216, 195, 154, 0.7);
+  border: 1px solid rgba(230, 224, 210, 0.7);
   padding: 1rem 1.75rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
   color: var(--color-champagne);
   transition: all 0.3s ease;
 }
@@ -198,24 +345,60 @@ select {
   color: var(--color-cafe);
 }
 
-.premium-input {
+.premium-input,
+.brand-input {
   width: 100%;
-  border-radius: 1rem;
+  border-radius: 0.25rem;
   border: 1px solid var(--color-areia);
-  background: white;
-  padding: 0.75rem 1rem;
-  color: var(--color-cafe);
+  background: #fff;
+  padding: 0.85rem 1rem;
+  font-size: 1rem; /* 16px evita zoom automático no iPhone */
+  color: var(--color-texto);
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.premium-input:focus {
-  border-color: var(--color-ouro);
-  box-shadow: 0 0 0 4px rgba(185, 150, 85, 0.2);
+.premium-input:focus,
+.brand-input:focus {
+  border-color: var(--color-oliva);
+  box-shadow: 0 0 0 3px rgba(91, 93, 67, 0.15);
 }
 
-.premium-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-cafe);
+.premium-label,
+.brand-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-texto-suave);
+}
+
+}
+
+/* Títulos sempre no peso regular da Cormorant, como no brandbook
+   (vale mesmo quando a página usa font-bold / font-semibold). */
+.brand-site h1,
+.brand-site h2 {
+  font-weight: 400;
+}
+
+/* Elementos com cantos retos e discretos, linguagem editorial do brandbook */
+.brand-site .rounded-\[2rem\],
+.brand-site .rounded-\[1\.5rem\],
+.brand-site .rounded-3xl {
+  border-radius: 0.25rem;
+}
+
+.brand-site .rounded-2xl {
+  border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

@@ -112,11 +112,11 @@ function Eyebrow({ n, children, light = false }: { n: string; children: React.Re
   return (
     <p
       className={`mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] ${
-        light ? "text-[#c9ad83]" : "text-[#8c6d45]"
+        light ? "text-[#afad91]" : "text-[#8e795e]"
       }`}
     >
-      <span className={light ? "text-[#f3eee4]/60" : "text-[#14231b]/50"}>{n}</span>
-      <span className={`h-px w-10 ${light ? "bg-[#c9ad83]/60" : "bg-[#8c6d45]/50"}`} />
+      <span className={light ? "text-[#f7f7f3]/60" : "text-[#45472f]/50"}>{n}</span>
+      <span className={`h-px w-10 ${light ? "bg-[#afad91]/60" : "bg-[#8e795e]/50"}`} />
       {children}
     </p>
   );
@@ -146,7 +146,7 @@ export function AraLanding() {
 
   return (
     <main
-      className="bg-[#f3eee4] text-[#14231b] antialiased"
+      className="bg-[#f7f7f3] text-[#45472f] antialiased"
       style={{ fontFamily: "var(--font-ara-sans), system-ui, sans-serif" }}
     >
       <style dangerouslySetInnerHTML={{ __html: `
@@ -161,19 +161,19 @@ export function AraLanding() {
         .ara-noscroll{scrollbar-width:none}
         .ara-btn{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;line-height:1;white-space:nowrap}
         .ara-btn .ara-t{margin-right:-0.2em;line-height:1}
-        .ara-cta{color:#fff}.ara-cta:hover{color:#14231b;background:#c9ad83}
-        .ara-nav a{color:#fff;transition:color .2s}.ara-nav a:hover{color:#d9bf94}
+        .ara-cta{color:#fff}.ara-cta:hover{color:#45472f;background:#afad91}
+        .ara-nav a{color:#fff;transition:color .2s}.ara-nav a:hover{color:#cfc9ba}
         @media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1;transform:none;transition:none}.ara-zoom{animation:none}}
       ` }} />
 
       {/* ---------- Header ---------- */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled ? "bg-[#0f1a14]/90 py-3 backdrop-blur-md" : "py-6"
+          scrolled ? "bg-[#3a3b27]/90 py-3 backdrop-blur-md" : "py-6"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
-          <a href="#topo" style={{ color: "#ffffff" }} className="flex items-center gap-3 md:gap-4" aria-label="Geovana de Oliveira Imóveis apresenta ARA Entre Jardins">
+          <a href="#topo" style={{ color: "#ffffff" }} className="flex items-center gap-3 md:gap-4" aria-label="Geovana Oliveira apresenta ARA Entre Jardins">
             {/* no topo o logo aparece grande no hero; ao rolar, vai para o cabeçalho */}
             <span
               className={`flex items-center gap-3 overflow-hidden transition-all duration-500 md:gap-4 ${
@@ -181,32 +181,32 @@ export function AraLanding() {
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-geovana-claro.png" alt="Geovana de Oliveira Imóveis" style={{ height: 44, width: "auto", flexShrink: 0 }} />
-              <span style={serif} className="hidden whitespace-nowrap text-lg italic text-[#c9ad83] sm:inline">
+              <img src="/brand/logo-horizontal-claro.svg" alt="Geovana Oliveira Curadoria Imobiliária" style={{ height: 30, width: "auto", flexShrink: 0 }} />
+              <span style={serif} className="hidden whitespace-nowrap text-lg italic text-[#afad91] sm:inline">
                 apresenta
               </span>
-              <span className="h-8 w-px shrink-0 bg-[#f3eee4]/25 sm:hidden" />
+              <span className="h-8 w-px shrink-0 bg-[#f7f7f3]/25 sm:hidden" />
             </span>
             <span className="flex flex-col leading-none">
               <span style={serif} className="text-2xl font-semibold tracking-[0.25em] md:text-3xl">
                 ARA
               </span>
-              <span className="mt-1 hidden text-[9px] uppercase tracking-[0.35em] text-[#c9ad83] sm:inline">
+              <span className="mt-1 hidden text-[9px] uppercase tracking-[0.35em] text-[#afad91] sm:inline">
                 Entre Jardins
               </span>
             </span>
           </a>
           <nav className="ara-nav hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[0.2em] lg:flex">
-            <a href="#casa" className="hover:text-[#c9ad83]">A casa</a>
-            <a href="#filmes" className="hover:text-[#c9ad83]">Filmes</a>
-            <a href="#localizacao" className="hover:text-[#c9ad83]">Localização</a>
-            <a href="#participacao" className="hover:text-[#c9ad83]">Participação</a>
-            <a href="#duvidas" className="hover:text-[#c9ad83]">Dúvidas</a>
+            <a href="#casa" className="hover:text-[#afad91]">A casa</a>
+            <a href="#filmes" className="hover:text-[#afad91]">Filmes</a>
+            <a href="#localizacao" className="hover:text-[#afad91]">Localização</a>
+            <a href="#participacao" className="hover:text-[#afad91]">Participação</a>
+            <a href="#duvidas" className="hover:text-[#afad91]">Dúvidas</a>
           </nav>
           <a
             style={{ color: "#ffffff" }}
             href="#contato"
-            className="ara-btn ara-cta rounded-full border border-[#c9ad83]/80 px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.2em] transition hover:bg-[#c9ad83] hover:text-[#14231b]"
+            className="ara-btn ara-cta rounded-full border border-[#afad91]/80 px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.2em] transition hover:bg-[#afad91] hover:text-[#45472f]"
           >
             <span className="ara-t sm:hidden">Contato</span>
             <span className="ara-t hidden sm:inline">Fale com a Geovana</span>
@@ -217,7 +217,7 @@ export function AraLanding() {
       {/* ---------- Hero ---------- */}
       <section
         id="topo"
-        className="relative overflow-hidden bg-[#0f1a14]"
+        className="relative overflow-hidden bg-[#3a3b27]"
         style={{ minHeight: "100svh", display: "flex", flexDirection: "column" }}
       >
         <img
@@ -241,17 +241,17 @@ export function AraLanding() {
           <div className="mb-8 flex items-center gap-4" style={{ marginTop: 24 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo-geovana-claro.png"
-              alt="Geovana de Oliveira Imóveis"
-              style={{ height: "clamp(72px, 7.5vw, 104px)", width: "auto", filter: "drop-shadow(0 4px 18px rgba(0,0,0,.55))" }}
+              src="/brand/logo-vertical-claro.svg"
+              alt="Geovana Oliveira Curadoria Imobiliária"
+              style={{ height: "clamp(64px, 7vw, 96px)", width: "auto", filter: "drop-shadow(0 4px 18px rgba(0,0,0,.55))" }}
             />
             <span style={{ ...serif, color: "#ffffff", textShadow: "0 2px 12px rgba(0,0,0,.6)" }} className="text-3xl font-semibold italic md:text-4xl">
               apresenta
             </span>
           </div>
-          <p style={{ color: "#d9bf94", textShadow: "0 2px 10px rgba(0,0,0,.6)" }} className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] md:text-sm">
+          <p style={{ color: "#cfc9ba", textShadow: "0 2px 10px rgba(0,0,0,.6)" }} className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] md:text-sm">
             <MapPin size={16} strokeWidth={2.4} /> Campo Alegre · Santa Catarina
-            <span className="mx-1 hidden text-[#f3eee4]/40 sm:inline">|</span><span className="w-full sm:w-auto">Somente 8 casas</span>
+            <span className="mx-1 hidden text-[#f7f7f3]/40 sm:inline">|</span><span className="w-full sm:w-auto">Somente 8 casas</span>
           </p>
           <h1
             style={{ ...serif, color: "#ffffff", textShadow: "0 4px 24px rgba(0,0,0,.55)" }}
@@ -259,7 +259,7 @@ export function AraLanding() {
           >
             Sua casa no campo.
             <br />
-            <em style={{ color: "#d9bf94" }}>Outro ritmo.</em>
+            <em style={{ color: "#cfc9ba" }}>Outro ritmo.</em>
           </h1>
           <p style={{ color: "#ffffff", textShadow: "0 2px 12px rgba(0,0,0,.6)" }} className="mt-7 max-w-xl text-xl font-medium md:text-2xl">
             Os melhores dias do ano têm um endereço.
@@ -268,7 +268,7 @@ export function AraLanding() {
             <a
               href="#sonho"
               style={{ padding: "16px 32px", gap: 12 }}
-              className="ara-btn group gap-3 rounded-full bg-[#c9ad83] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#14231b] transition hover:bg-[#f3eee4]"
+              className="ara-btn group gap-3 rounded-full bg-[#afad91] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#45472f] transition hover:bg-[#f7f7f3]"
             >
               <span className="ara-t">Descubra o ARA</span>
               <ArrowRight size={16} className="transition group-hover:translate-x-1" />
@@ -278,7 +278,7 @@ export function AraLanding() {
               target="_blank"
               rel="noreferrer"
               style={{ padding: "16px 32px", gap: 12 }}
-              className="ara-btn gap-3 rounded-full border border-[#f3eee4]/60 bg-[#0f1a14]/30 px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#f3eee4] backdrop-blur transition hover:border-[#f3eee4]"
+              className="ara-btn gap-3 rounded-full border border-[#f7f7f3]/60 bg-[#3a3b27]/30 px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#f7f7f3] backdrop-blur transition hover:border-[#f7f7f3]"
             >
               <MessageCircle size={16} /> <span className="ara-t">WhatsApp</span>
             </a>
@@ -305,7 +305,7 @@ export function AraLanding() {
                 <ZoomHint />
                 <figcaption
                   style={serif}
-                  className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-2xl italic text-[#f3eee4]"
+                  className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-2xl italic text-[#f7f7f3]"
                 >
                   {s.title}
                 </figcaption>
@@ -317,9 +317,9 @@ export function AraLanding() {
             <p style={serif} className="text-3xl font-light leading-snug md:text-5xl">
               Ter uma casa de campo é maravilhoso.
               <br />
-              <span className="text-[#14231b]/55">Tudo o que vem junto com ela, nem sempre.</span>
+              <span className="text-[#45472f]/55">Tudo o que vem junto com ela, nem sempre.</span>
             </p>
-            <div className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-4 text-sm uppercase tracking-[0.35em] text-[#8c6d45]">
+            <div className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-4 text-sm uppercase tracking-[0.35em] text-[#8e795e]">
               {["Construir", "Mobiliar", "Cuidar", "Manter"].map((w) => (
                 <span key={w} className="ara-strike">
                   {w}
@@ -329,13 +329,13 @@ export function AraLanding() {
             <p style={serif} className="mt-14 text-2xl italic md:text-4xl">
               E se fosse possível ficar só com a melhor parte?
             </p>
-            <p className="mt-4 text-[12px] uppercase tracking-[0.35em] text-[#8c6d45]">Agora, ela existe.</p>
+            <p className="mt-4 text-[12px] uppercase tracking-[0.35em] text-[#8e795e]">Agora, ela existe.</p>
           </div>
         </div>
       </section>
 
       {/* ---------- Apresentação + logo ---------- */}
-      <section className="relative overflow-hidden bg-[#14231b] text-[#f3eee4]">
+      <section className="relative overflow-hidden bg-[#45472f] text-[#f7f7f3]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
           <div data-reveal>
             <img src={img("logo-ara")} alt="ARA Entre Jardins — Campo Alegre, SC" className="w-full rounded-sm" loading="lazy" />
@@ -344,20 +344,20 @@ export function AraLanding() {
             <p style={serif} className="text-3xl font-light leading-snug md:text-4xl">
               Uma casa de campo contemporânea, completa e pronta para viver.
             </p>
-            <p className="mt-6 font-light leading-relaxed text-[#f3eee4]/75">
+            <p className="mt-6 font-light leading-relaxed text-[#f7f7f3]/75">
               Arquitetura, jardins e conforto pensados como uma única experiência. Próxima à cachoeira do Salto, em
               Campo Alegre, a residência é entregue totalmente mobiliada, equipada e com enxoval completo.
             </p>
-            <p className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#c9ad83]/50 px-5 py-2.5 text-[11px] uppercase tracking-[0.25em] text-[#c9ad83]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#c9ad83]" /> Empreendimento exclusivo · somente 8 casas
+            <p className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#afad91]/50 px-5 py-2.5 text-[11px] uppercase tracking-[0.25em] text-[#afad91]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#afad91]" /> Empreendimento exclusivo · somente 8 casas
             </p>
-            <dl className="mt-10 grid grid-cols-2 gap-px sm:grid-cols-3 overflow-hidden rounded-sm bg-[#f3eee4]/10">
+            <dl className="mt-10 grid grid-cols-2 gap-px sm:grid-cols-3 overflow-hidden rounded-sm bg-[#f7f7f3]/10">
               {specs.map((s) => (
-                <div key={s.value} className="bg-[#14231b] p-5">
-                  <dt style={serif} className="text-3xl text-[#c9ad83]">
+                <div key={s.value} className="bg-[#45472f] p-5">
+                  <dt style={serif} className="text-3xl text-[#afad91]">
                     {s.value}
                   </dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.15em] text-[#f3eee4]/60">{s.label}</dd>
+                  <dd className="mt-1 text-xs uppercase tracking-[0.15em] text-[#f7f7f3]/60">{s.label}</dd>
                 </div>
               ))}
             </dl>
@@ -366,7 +366,7 @@ export function AraLanding() {
       </section>
 
       {/* ---------- 02 A casa (carrossel) ---------- */}
-      <section id="casa" className="bg-[#0f1a14] py-24 text-[#f3eee4] md:py-32">
+      <section id="casa" className="bg-[#3a3b27] py-24 text-[#f7f7f3] md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
             <div>
@@ -381,14 +381,14 @@ export function AraLanding() {
               <button
                 aria-label="Anterior"
                 onClick={() => setHouseIdx((houseIdx - 1 + houseSlides.length) % houseSlides.length)}
-                className="grid h-12 w-12 place-items-center rounded-full border border-[#f3eee4]/30 transition hover:bg-[#f3eee4] hover:text-[#14231b]"
+                className="grid h-12 w-12 place-items-center rounded-full border border-[#f7f7f3]/30 transition hover:bg-[#f7f7f3] hover:text-[#45472f]"
               >
                 <ChevronLeft size={18} />
               </button>
               <button
                 aria-label="Próximo"
                 onClick={() => setHouseIdx((houseIdx + 1) % houseSlides.length)}
-                className="grid h-12 w-12 place-items-center rounded-full border border-[#f3eee4]/30 transition hover:bg-[#f3eee4] hover:text-[#14231b]"
+                className="grid h-12 w-12 place-items-center rounded-full border border-[#f7f7f3]/30 transition hover:bg-[#f7f7f3] hover:text-[#45472f]"
               >
                 <ChevronRight size={18} />
               </button>
@@ -414,20 +414,20 @@ export function AraLanding() {
               ))}
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.35em] text-[#c9ad83]">
+              <p className="text-[11px] uppercase tracking-[0.35em] text-[#afad91]">
                 {String(houseIdx + 1).padStart(2, "0")} / {String(houseSlides.length).padStart(2, "0")} · {slide.tag}
               </p>
               <h3 style={serif} className="mt-4 text-3xl font-light md:text-4xl">
                 {slide.title}
               </h3>
-              <p className="mt-4 font-light leading-relaxed text-[#f3eee4]/70">{slide.text}</p>
+              <p className="mt-4 font-light leading-relaxed text-[#f7f7f3]/70">{slide.text}</p>
               <div className="mt-8 flex gap-1.5">
                 {houseSlides.map((_, i) => (
                   <button
                     key={i}
                     aria-label={`Ir para ${i + 1}`}
                     onClick={() => setHouseIdx(i)}
-                    className={`h-[3px] flex-1 rounded-full transition ${i === houseIdx ? "bg-[#c9ad83]" : "bg-[#f3eee4]/20"}`}
+                    className={`h-[3px] flex-1 rounded-full transition ${i === houseIdx ? "bg-[#afad91]" : "bg-[#f7f7f3]/20"}`}
                   />
                 ))}
               </div>
@@ -435,16 +435,16 @@ export function AraLanding() {
           </div>
 
           {/* equipamentos */}
-          <div className="mt-24 grid gap-px overflow-hidden rounded-sm bg-[#f3eee4]/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-24 grid gap-px overflow-hidden rounded-sm bg-[#f7f7f3]/10 sm:grid-cols-2 lg:grid-cols-3">
             {equipment.map((g, i) => (
-              <div key={g.title} data-reveal style={{ transitionDelay: `${(i % 3) * 100}ms` }} className="bg-[#0f1a14] p-8">
-                <h4 style={serif} className="text-2xl text-[#c9ad83]">
+              <div key={g.title} data-reveal style={{ transitionDelay: `${(i % 3) * 100}ms` }} className="bg-[#3a3b27] p-8">
+                <h4 style={serif} className="text-2xl text-[#afad91]">
                   {g.title}
                 </h4>
-                <ul className="mt-5 space-y-3 text-sm font-light text-[#f3eee4]/75">
+                <ul className="mt-5 space-y-3 text-sm font-light text-[#f7f7f3]/75">
                   {g.items.map((it) => (
                     <li key={it} className="flex gap-3">
-                      <Check size={15} className="mt-0.5 shrink-0 text-[#c9ad83]" />
+                      <Check size={15} className="mt-0.5 shrink-0 text-[#afad91]" />
                       {it}
                     </li>
                   ))}
@@ -452,7 +452,7 @@ export function AraLanding() {
               </div>
             ))}
           </div>
-          <p style={serif} className="mt-16 text-center text-2xl italic text-[#f3eee4]/80 md:text-3xl" data-reveal>
+          <p style={serif} className="mt-16 text-center text-2xl italic text-[#f7f7f3]/80 md:text-3xl" data-reveal>
             Uma casa para viver, não para administrar.
           </p>
         </div>
@@ -479,18 +479,18 @@ export function AraLanding() {
                   type="button"
                   onClick={() => setFilm(v)}
                   aria-label={`Assistir ${v.label} em tela cheia com som`}
-                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-sm bg-[#14231b] shadow-[0_30px_60px_-30px_rgba(20,35,27,.6)]"
+                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-sm bg-[#45472f] shadow-[0_30px_60px_-30px_rgba(20,35,27,.6)]"
                 >
                   <MutedVideo name={v.src} className="absolute inset-0 h-full w-full object-cover" />
                   <span className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
-                  <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f3eee4]/85 text-[#14231b] opacity-90 shadow-lg transition group-hover:scale-110 group-hover:opacity-100">
+                  <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f7f7f3]/85 text-[#45472f] opacity-90 shadow-lg transition group-hover:scale-110 group-hover:opacity-100">
                     <Play size={22} className="ml-1" fill="currentColor" />
                   </span>
-                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#f3eee4] backdrop-blur">
+                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#f7f7f3] backdrop-blur">
                     <Volume2 size={12} /> Assistir com som
                   </span>
                 </button>
-                <figcaption className="mt-3 text-[11px] uppercase tracking-[0.3em] text-[#8c6d45]">{v.label}</figcaption>
+                <figcaption className="mt-3 text-[11px] uppercase tracking-[0.3em] text-[#8e795e]">{v.label}</figcaption>
               </figure>
             ))}
           </div>
@@ -498,7 +498,7 @@ export function AraLanding() {
       </section>
 
       {/* ---------- 04 Estilo de vida ---------- */}
-      <section className="bg-[#e8dfcf] py-24 md:py-32">
+      <section className="bg-[#e6e0d2] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid gap-10 md:grid-cols-2" data-reveal>
             <div>
@@ -507,7 +507,7 @@ export function AraLanding() {
                 Você não precisa esperar as férias para estar aqui.
               </h2>
             </div>
-            <p className="self-end font-light leading-relaxed text-[#14231b]/75">
+            <p className="self-end font-light leading-relaxed text-[#45472f]/75">
               Um fim de semana. Um feriado. Alguns dias trabalhando de outro lugar. Uma semana sem pressa. O ARA foi
               pensado para caber em diferentes momentos da vida.
             </p>
@@ -525,7 +525,7 @@ export function AraLanding() {
                 <h3 style={serif} className="mt-5 text-2xl md:text-3xl">
                   {l.title}
                 </h3>
-                <p className="mt-2 font-light text-[#14231b]/70">{l.text}</p>
+                <p className="mt-2 font-light text-[#45472f]/70">{l.text}</p>
               </article>
             ))}
           </div>
@@ -538,18 +538,18 @@ export function AraLanding() {
           <div data-reveal>
             <Eyebrow n="05">Localização</Eyebrow>
             <h2 style={serif} className="text-4xl font-light md:text-5xl">
-              Perto o suficiente para fazer parte da vida. <em className="text-[#8c6d45]">Longe o bastante para mudar o ritmo.</em>
+              Perto o suficiente para fazer parte da vida. <em className="text-[#8e795e]">Longe o bastante para mudar o ritmo.</em>
             </h2>
-            <p className="mt-8 font-light leading-relaxed text-[#14231b]/75">
+            <p className="mt-8 font-light leading-relaxed text-[#45472f]/75">
               Na Serra Dona Francisca, entre araucárias, jardins e manhãs frias, o ARA está na região do Salto, a poucos
               minutos do centro de Campo Alegre.
             </p>
-            <p className="mt-4 font-light leading-relaxed text-[#14231b]/75">
+            <p className="mt-4 font-light leading-relaxed text-[#45472f]/75">
               Não é uma casa para aquela viagem que acontece uma ou duas vezes por ano. É uma casa para o fim de semana,
               para o feriado, para ficar mais um dia — e para decidir ir de novo, quando você quiser.
             </p>
           </div>
-          <div data-reveal className="overflow-hidden rounded-sm border border-[#14231b]/10">
+          <div data-reveal className="overflow-hidden rounded-sm border border-[#45472f]/10">
             <iframe
               title="Mapa — Salto, Campo Alegre, SC"
               src="https://www.google.com/maps?q=Cachoeira+do+Salto,+Campo+Alegre+-+SC&z=12&output=embed"
@@ -562,7 +562,7 @@ export function AraLanding() {
       </section>
 
       {/* ---------- 06 Participação ---------- */}
-      <section id="participacao" className="bg-[#14231b] py-24 text-[#f3eee4] md:py-32">
+      <section id="participacao" className="bg-[#45472f] py-24 text-[#f7f7f3] md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="max-w-3xl" data-reveal>
             <Eyebrow n="06" light>
@@ -571,7 +571,7 @@ export function AraLanding() {
             <h2 style={serif} className="text-4xl font-light md:text-6xl">
               Você não precisa investir na casa inteira para viver ela por completo.
             </h2>
-            <p className="mt-6 font-light leading-relaxed text-[#f3eee4]/70">
+            <p className="mt-6 font-light leading-relaxed text-[#f7f7f3]/70">
               Escolha uma participação compatível com a maneira como pretende viver sua segunda residência. A experiência
               é inteira. A participação, na medida do uso.
             </p>
@@ -585,7 +585,7 @@ export function AraLanding() {
                   <div
                     key={i}
                     className={`aspect-square rounded-sm border transition-all duration-500 ${
-                      i < fraction ? "border-[#c9ad83] bg-[#c9ad83]" : "border-[#f3eee4]/20 bg-transparent"
+                      i < fraction ? "border-[#afad91] bg-[#afad91]" : "border-[#f7f7f3]/20 bg-transparent"
                     }`}
                   />
                 ))}
@@ -597,8 +597,8 @@ export function AraLanding() {
                     onClick={() => setFraction(f.fraction)}
                     className={`rounded-full border py-3 text-sm tracking-[0.15em] transition ${
                       fraction === f.fraction
-                        ? "border-[#c9ad83] bg-[#c9ad83] text-[#14231b]"
-                        : "border-[#f3eee4]/25 hover:border-[#c9ad83]"
+                        ? "border-[#afad91] bg-[#afad91] text-[#45472f]"
+                        : "border-[#f7f7f3]/25 hover:border-[#afad91]"
                     }`}
                   >
                     {f.fraction}/8
@@ -607,25 +607,25 @@ export function AraLanding() {
               </div>
             </div>
             <div className="lg:pl-10">
-              <p className="text-[11px] uppercase tracking-[0.35em] text-[#c9ad83]">Com {fraction}/8 da casa</p>
+              <p className="text-[11px] uppercase tracking-[0.35em] text-[#afad91]">Com {fraction}/8 da casa</p>
               <p style={serif} className="mt-2 text-7xl font-light md:text-9xl">
                 {nights}
               </p>
-              <p className="text-lg font-light text-[#f3eee4]/80">noites por ano para aproveitar</p>
-              <ul className="mt-8 space-y-3 text-sm font-light text-[#f3eee4]/75">
-                <li className="flex gap-3"><Check size={15} className="mt-0.5 text-[#c9ad83]" />Fração com matrícula e escritura em seu nome</li>
-                <li className="flex gap-3"><Check size={15} className="mt-0.5 text-[#c9ad83]" />Somente 8 casas no empreendimento, com no máximo 8 proprietários cada</li>
-                <li className="flex gap-3"><Check size={15} className="mt-0.5 text-[#c9ad83]" />Reservas com menos de 30 dias não descontam da franquia</li>
+              <p className="text-lg font-light text-[#f7f7f3]/80">noites por ano para aproveitar</p>
+              <ul className="mt-8 space-y-3 text-sm font-light text-[#f7f7f3]/75">
+                <li className="flex gap-3"><Check size={15} className="mt-0.5 text-[#afad91]" />Fração com matrícula e escritura em seu nome</li>
+                <li className="flex gap-3"><Check size={15} className="mt-0.5 text-[#afad91]" />Somente 8 casas no empreendimento, com no máximo 8 proprietários cada</li>
+                <li className="flex gap-3"><Check size={15} className="mt-0.5 text-[#afad91]" />Reservas com menos de 30 dias não descontam da franquia</li>
               </ul>
               <a
                 href={waLink(`Olá, Geovana! Tenho interesse em uma participação de ${fraction}/8 no ARA Entre Jardins (${nights} noites/ano). Pode me enviar valores e condições?`)}
                 target="_blank"
                 rel="noreferrer"
-                className="ara-btn mt-10 gap-3 rounded-full bg-[#c9ad83] px-7 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-[#14231b] transition hover:bg-[#f3eee4]"
+                className="ara-btn mt-10 gap-3 rounded-full bg-[#afad91] px-7 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-[#45472f] transition hover:bg-[#f7f7f3]"
               >
                 <span className="ara-t">Consultar valores de {fraction}/8</span> <ArrowRight size={16} />
               </a>
-              <p className="mt-4 text-xs text-[#f3eee4]/45">Direitos de uso e condições conforme os documentos da operação.</p>
+              <p className="mt-4 text-xs text-[#f7f7f3]/45">Direitos de uso e condições conforme os documentos da operação.</p>
             </div>
           </div>
         </div>
@@ -640,22 +640,22 @@ export function AraLanding() {
           <ZoomHint />
           <img src={img("spa")} alt="Piscina aquecida e spa à noite" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
-        <div className="bg-[#e8dfcf] px-5 py-20 md:px-16 md:py-28" data-reveal>
-          <p style={serif} className="text-2xl italic text-[#8c6d45]">Você aproveita a casa.</p>
+        <div className="bg-[#e6e0d2] px-5 py-20 md:px-16 md:py-28" data-reveal>
+          <p style={serif} className="text-2xl italic text-[#8e795e]">Você aproveita a casa.</p>
           <h2 style={serif} className="mt-2 text-4xl font-light md:text-5xl">
             As noites que sobram <strong className="font-medium">podem gerar renda.</strong>
           </h2>
-          <p className="mt-6 font-light leading-relaxed text-[#14231b]/75">
+          <p className="mt-6 font-light leading-relaxed text-[#45472f]/75">
             Nos períodos em que você não pretende usar, sua casa pode receber outros hóspedes — e gerar uma renda
             complementar. Você escolhe as datas; a administradora cuida da locação.
           </p>
-          <div className="my-10 h-px bg-[#14231b]/15" />
+          <div className="my-10 h-px bg-[#45472f]/15" />
           <h3 style={serif} className="text-3xl font-light">
             Quando você chega, a casa está pronta. Quando vai embora, alguém continua cuidando dela.
           </h3>
           <div className="mt-6 flex flex-wrap gap-2">
             {["Preparação", "Limpeza", "Manutenção", "Enxoval", "Organização da estadia"].map((s) => (
-              <span key={s} className="rounded-full border border-[#14231b]/20 px-4 py-2 text-xs uppercase tracking-[0.15em]">
+              <span key={s} className="rounded-full border border-[#45472f]/20 px-4 py-2 text-xs uppercase tracking-[0.15em]">
                 {s}
               </span>
             ))}
@@ -688,7 +688,7 @@ export function AraLanding() {
             <button
               type="button"
               onClick={() => openLb(allFacades.map((f) => ({ src: img(f), caption: "ARA Entre Jardins — fachada" })), 0)}
-              className="ara-btn gap-3 rounded-full border border-[#14231b]/25 px-6 py-3 text-[11px] uppercase tracking-[0.25em] transition hover:bg-[#14231b] hover:text-[#f3eee4]"
+              className="ara-btn gap-3 rounded-full border border-[#45472f]/25 px-6 py-3 text-[11px] uppercase tracking-[0.25em] transition hover:bg-[#45472f] hover:text-[#f7f7f3]"
             >
               <Expand size={14} /> <span className="ara-t">Ver as {allFacades.length} imagens</span>
             </button>
@@ -697,7 +697,7 @@ export function AraLanding() {
       </section>
 
       {/* ---------- 07 FAQ ---------- */}
-      <section id="duvidas" className="bg-[#f8f5ef] py-24 md:py-32">
+      <section id="duvidas" className="bg-[#f7f7f3] py-24 md:py-32">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.6fr]">
           <div data-reveal>
             <Eyebrow n="07">Dúvidas frequentes</Eyebrow>
@@ -705,7 +705,7 @@ export function AraLanding() {
               Tudo o que você precisa saber.
             </h2>
           </div>
-          <div className="divide-y divide-[#14231b]/10 border-y border-[#14231b]/10" data-reveal>
+          <div className="divide-y divide-[#45472f]/10 border-y border-[#45472f]/10" data-reveal>
             {faq.map((f, i) => {
               const open = openFaq === i;
               return (
@@ -716,13 +716,13 @@ export function AraLanding() {
                     className="flex w-full items-center justify-between gap-6 py-6 text-left"
                   >
                     <span style={serif} className="text-xl md:text-2xl">
-                      <span className="mr-4 text-sm text-[#8c6d45]">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mr-4 text-sm text-[#8e795e]">{String(i + 1).padStart(2, "0")}</span>
                       {f.q}
                     </span>
                     {open ? <Minus size={18} className="shrink-0" /> : <Plus size={18} className="shrink-0" />}
                   </button>
                   <div className={`grid transition-all duration-500 ${open ? "grid-rows-[1fr] pb-6" : "grid-rows-[0fr]"}`}>
-                    <p className="overflow-hidden font-light leading-relaxed text-[#14231b]/75">{f.a}</p>
+                    <p className="overflow-hidden font-light leading-relaxed text-[#45472f]/75">{f.a}</p>
                   </div>
                 </div>
               );
@@ -732,7 +732,7 @@ export function AraLanding() {
       </section>
 
       {/* ---------- Contato ---------- */}
-      <section id="contato" className="relative overflow-hidden bg-[#0f1a14] text-[#f3eee4]">
+      <section id="contato" className="relative overflow-hidden bg-[#3a3b27] text-[#f7f7f3]">
         <img src={img("fachada-7")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-2 lg:items-center">
           <div data-reveal>
@@ -742,8 +742,8 @@ export function AraLanding() {
             <h2 style={serif} className="text-4xl font-light md:text-6xl">
               Um projeto pensado para durar mais do que um fim de semana.
             </h2>
-            <p className="mt-6 max-w-md font-light leading-relaxed text-[#f3eee4]/75">
-              Receba valores, condições de pagamento e agende uma apresentação com a Geovana de Oliveira Imóveis.
+            <p className="mt-6 max-w-md font-light leading-relaxed text-[#f7f7f3]/75">
+              Receba valores, condições de pagamento e agende uma apresentação com a Geovana Oliveira.
             </p>
           </div>
           <div data-reveal>
@@ -753,25 +753,25 @@ export function AraLanding() {
       </section>
 
       {/* ---------- Footer ---------- */}
-      <footer className="bg-[#0a120e] px-5 py-14 text-[#f3eee4]/60 md:px-8">
+      <footer className="bg-[#2f3022] px-5 py-14 text-[#f7f7f3]/60 md:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 text-sm md:grid-cols-3">
             <div>
-              <p style={serif} className="text-3xl tracking-[0.25em] text-[#f3eee4]">ARA</p>
-              <p className="text-[10px] uppercase tracking-[0.35em] text-[#c9ad83]">Entre Jardins · Campo Alegre, SC</p>
+              <p style={serif} className="text-3xl tracking-[0.25em] text-[#f7f7f3]">ARA</p>
+              <p className="text-[10px] uppercase tracking-[0.35em] text-[#afad91]">Entre Jardins · Campo Alegre, SC</p>
             </div>
             <div className="space-y-1">
-              <p><span className="text-[#f3eee4]/40">Incorporação e construção:</span> Innpar</p>
-              <p><span className="text-[#f3eee4]/40">Administração:</span> ZOZO</p>
-              <p><span className="text-[#f3eee4]/40">Comercialização:</span> {siteConfig.name} · CRECI 43844</p>
+              <p><span className="text-[#f7f7f3]/40">Incorporação e construção:</span> Innpar</p>
+              <p><span className="text-[#f7f7f3]/40">Administração:</span> ZOZO</p>
+              <p><span className="text-[#f7f7f3]/40">Comercialização:</span> {siteConfig.name} · CRECI 43844</p>
             </div>
             <div className="space-y-2 md:text-right">
-              <a href="/" className="block hover:text-[#c9ad83]">geooliveiraimoveis.com.br</a>
-              <a href={WA_DEFAULT} target="_blank" rel="noreferrer" className="block hover:text-[#c9ad83]">WhatsApp</a>
-              <a href="#topo" className="block hover:text-[#c9ad83]">Voltar ao topo ↑</a>
+              <a href="/" className="block hover:text-[#afad91]">geooliveiraimoveis.com.br</a>
+              <a href={WA_DEFAULT} target="_blank" rel="noreferrer" className="block hover:text-[#afad91]">WhatsApp</a>
+              <a href="#topo" className="block hover:text-[#afad91]">Voltar ao topo ↑</a>
             </div>
           </div>
-          <p className="mt-12 border-t border-[#f3eee4]/10 pt-6 text-[11px] leading-relaxed text-[#f3eee4]/40">
+          <p className="mt-12 border-t border-[#f7f7f3]/10 pt-6 text-[11px] leading-relaxed text-[#f7f7f3]/40">
             Imagens meramente ilustrativas. Consulte a empresa responsável para conhecer os projetos e o memorial descritivo
             do empreendimento. Itens de decoração, mobiliário e equipamentos poderão receber ajustes ou substituições,
             preservando o padrão de qualidade. A vegetação é representada em porte adulto; seu desenvolvimento dependerá do
@@ -787,7 +787,7 @@ export function AraLanding() {
         target="_blank"
         rel="noreferrer"
         aria-label="Conversar no WhatsApp"
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#c9ad83] text-[#14231b] shadow-xl transition hover:scale-105"
+        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#afad91] text-[#45472f] shadow-xl transition hover:scale-105"
       >
         <MessageCircle size={24} />
       </a>
@@ -857,51 +857,51 @@ function LeadCard() {
   }
 
   const field =
-    "mt-2 w-full rounded-sm border border-[#f3eee4]/20 bg-[#f3eee4]/5 px-4 py-3.5 text-[#f3eee4] placeholder:text-[#f3eee4]/35 outline-none transition focus:border-[#c9ad83]";
+    "mt-2 w-full rounded-sm border border-[#f7f7f3]/20 bg-[#f7f7f3]/5 px-4 py-3.5 text-[#f7f7f3] placeholder:text-[#f7f7f3]/35 outline-none transition focus:border-[#afad91]";
 
   return (
-    <form onSubmit={onSubmit} className="rounded-sm border border-[#f3eee4]/15 bg-[#0f1a14]/80 p-7 backdrop-blur md:p-10">
-      <label className="block text-[11px] uppercase tracking-[0.25em] text-[#f3eee4]/60">
+    <form onSubmit={onSubmit} className="rounded-sm border border-[#f7f7f3]/15 bg-[#3a3b27]/80 p-7 backdrop-blur md:p-10">
+      <label className="block text-[11px] uppercase tracking-[0.25em] text-[#f7f7f3]/60">
         Nome
         <input name="name" required minLength={2} className={field} placeholder="Seu nome" />
       </label>
-      <label className="mt-5 block text-[11px] uppercase tracking-[0.25em] text-[#f3eee4]/60">
+      <label className="mt-5 block text-[11px] uppercase tracking-[0.25em] text-[#f7f7f3]/60">
         WhatsApp com DDD
         <input name="phone" required minLength={10} inputMode="tel" className={field} placeholder="(47) 90000-0000" />
       </label>
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <label className="block text-[11px] uppercase tracking-[0.25em] text-[#f3eee4]/60">
+        <label className="block text-[11px] uppercase tracking-[0.25em] text-[#f7f7f3]/60">
           Cidade (opcional)
           <input name="city" className={field} placeholder="Joinville" />
         </label>
-        <label className="block text-[11px] uppercase tracking-[0.25em] text-[#f3eee4]/60">
+        <label className="block text-[11px] uppercase tracking-[0.25em] text-[#f7f7f3]/60">
           Participação
           <select name="fracao" className={field} defaultValue="">
-            <option value="" className="text-[#14231b]">Ainda não sei</option>
+            <option value="" className="text-[#45472f]">Ainda não sei</option>
             {fractions.map((f) => (
-              <option key={f.fraction} value={`${f.fraction}/8 (${f.nights} noites/ano)`} className="text-[#14231b]">
+              <option key={f.fraction} value={`${f.fraction}/8 (${f.nights} noites/ano)`} className="text-[#45472f]">
                 {f.fraction}/8 · {f.nights} noites
               </option>
             ))}
           </select>
         </label>
       </div>
-      <label className="mt-6 flex items-start gap-3 text-xs font-light leading-relaxed text-[#f3eee4]/60">
-        <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-[#c9ad83]" />
+      <label className="mt-6 flex items-start gap-3 text-xs font-light leading-relaxed text-[#f7f7f3]/60">
+        <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-[#afad91]" />
         Concordo com o contato sobre o ARA e com o uso dos meus dados para este atendimento.
       </label>
       {error && <p className="mt-3 text-sm text-[#e8a88a]">{error}</p>}
       <button
         disabled={status === "sending"}
-        className="ara-btn mt-7 w-full gap-3 rounded-full bg-[#c9ad83] px-6 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-[#14231b] transition hover:bg-[#f3eee4] disabled:opacity-60"
+        className="ara-btn mt-7 w-full gap-3 rounded-full bg-[#afad91] px-6 py-4 text-[12px] font-medium uppercase tracking-[0.2em] text-[#45472f] transition hover:bg-[#f7f7f3] disabled:opacity-60"
       >
         <MessageCircle size={16} />
         <span className="ara-t">{status === "sending" ? "Enviando..." : "Falar pelo WhatsApp"}</span>
       </button>
       {status === "done" && (
-        <p className="mt-4 text-center text-sm text-[#c9ad83]">Recebemos seu contato. Continue a conversa no WhatsApp.</p>
+        <p className="mt-4 text-center text-sm text-[#afad91]">Recebemos seu contato. Continue a conversa no WhatsApp.</p>
       )}
-      <p className="mt-4 text-center text-[11px] text-[#f3eee4]/40">Ao continuar, você será levado ao WhatsApp para enviar sua mensagem.</p>
+      <p className="mt-4 text-center text-[11px] text-[#f7f7f3]/40">Ao continuar, você será levado ao WhatsApp para enviar sua mensagem.</p>
     </form>
   );
 }
@@ -912,7 +912,7 @@ type LbItem = { src: string; caption?: string };
 
 function ZoomHint() {
   return (
-    <span className="pointer-events-none absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-[#f3eee4] opacity-0 backdrop-blur transition group-hover:opacity-100 max-md:opacity-80">
+    <span className="pointer-events-none absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-[#f7f7f3] opacity-0 backdrop-blur transition group-hover:opacity-100 max-md:opacity-80">
       <Expand size={15} />
     </span>
   );
@@ -954,7 +954,7 @@ function Lightbox({ items, start, onClose }: { items: LbItem[]; start: number; o
       role="dialog"
       aria-modal="true"
       aria-label="Imagem ampliada"
-      className="fixed inset-0 z-[100] flex flex-col bg-[#0a120e]/97"
+      className="fixed inset-0 z-[100] flex flex-col bg-[#2f3022]/97"
       onClick={onClose}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -964,11 +964,11 @@ function Lightbox({ items, start, onClose }: { items: LbItem[]; start: number; o
         touchX.current = null;
       }}
     >
-      <div className="flex items-center justify-between px-5 py-4 text-[#f3eee4]/70">
+      <div className="flex items-center justify-between px-5 py-4 text-[#f7f7f3]/70">
         <span className="text-[11px] uppercase tracking-[0.3em]">
           {n > 1 ? `${i + 1} / ${n}` : ""}
         </span>
-        <button aria-label="Fechar" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full border border-[#f3eee4]/25 text-[#f3eee4] hover:bg-[#f3eee4] hover:text-[#14231b]">
+        <button aria-label="Fechar" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full border border-[#f7f7f3]/25 text-[#f7f7f3] hover:bg-[#f7f7f3] hover:text-[#45472f]">
           <X size={18} />
         </button>
       </div>
@@ -987,21 +987,21 @@ function Lightbox({ items, start, onClose }: { items: LbItem[]; start: number; o
             <button
               aria-label="Anterior"
               onClick={(e) => { e.stopPropagation(); go(-1); }}
-              className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#f3eee4]/25 text-[#f3eee4] hover:bg-[#f3eee4] hover:text-[#14231b] md:grid"
+              className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#f7f7f3]/25 text-[#f7f7f3] hover:bg-[#f7f7f3] hover:text-[#45472f] md:grid"
             >
               <ChevronLeft size={20} />
             </button>
             <button
               aria-label="Próxima"
               onClick={(e) => { e.stopPropagation(); go(1); }}
-              className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#f3eee4]/25 text-[#f3eee4] hover:bg-[#f3eee4] hover:text-[#14231b] md:grid"
+              className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#f7f7f3]/25 text-[#f7f7f3] hover:bg-[#f7f7f3] hover:text-[#45472f] md:grid"
             >
               <ChevronRight size={20} />
             </button>
           </>
         )}
       </div>
-      <p style={serif} className="px-5 py-5 text-center text-lg italic text-[#f3eee4]/80 md:text-xl">
+      <p style={serif} className="px-5 py-5 text-center text-lg italic text-[#f7f7f3]/80 md:text-xl">
         {item.caption}
       </p>
       <style dangerouslySetInnerHTML={{ __html: "@keyframes araFade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}" }} />
@@ -1062,11 +1062,11 @@ function FilmModal({ src, label, onClose }: { src: string; label: string; onClos
       <button
         aria-label="Fechar vídeo"
         onClick={onClose}
-        className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-black/50 text-[#f3eee4] ring-1 ring-[#f3eee4]/30 backdrop-blur hover:bg-[#f3eee4] hover:text-[#14231b]"
+        className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-black/50 text-[#f7f7f3] ring-1 ring-[#f7f7f3]/30 backdrop-blur hover:bg-[#f7f7f3] hover:text-[#45472f]"
       >
         <X size={18} />
       </button>
-      <p className="pointer-events-none absolute left-4 top-6 text-[11px] uppercase tracking-[0.3em] text-[#f3eee4]/70">{label}</p>
+      <p className="pointer-events-none absolute left-4 top-6 text-[11px] uppercase tracking-[0.3em] text-[#f7f7f3]/70">{label}</p>
     </div>
   );
 }

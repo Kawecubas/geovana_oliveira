@@ -27,7 +27,7 @@ export default function LandingEmpreendimentos() {
     {
       role: "assistant",
       content:
-        "Olá! Sou o assistente da Geovana Oliveira Imóveis. Posso te ajudar a entender qual empreendimento combina melhor com seu perfil: Cidade das Águas ou Paraíso das Araucárias.",
+        "Olá! Sou o assistente da Geovana Oliveira. Posso te ajudar a entender qual empreendimento combina melhor com seu perfil: Cidade das Águas ou Paraíso das Araucárias.",
     },
   ]);
 
@@ -94,28 +94,31 @@ export default function LandingEmpreendimentos() {
   const whatsappUrl = `https://wa.me/5547988174802?text=${whatsappText}`;
 
   return (
-    <main className="min-h-screen bg-[#f7f3ec] text-[#1f2933]">
+    <main className="min-h-screen bg-begeClaro text-texto">
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-[#d8b98c]/30 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-[#8fb6a7]/20 blur-3xl" />
+        <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-areia/30 blur-3xl" />
+        <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-salvia/20 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
           <div>
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-[#a87945]">
-              Geovana Oliveira Imóveis
-            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-horizontal.svg"
+              alt="Geovana Oliveira Curadoria Imobiliária"
+              className="mb-8 h-10 w-auto sm:h-12"
+            />
 
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d8b98c] bg-white/60 px-4 py-2 text-sm text-[#8a6538]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-areia bg-white/60 px-4 py-2 text-sm text-ouroFosco">
               <Sparkles size={16} />
               Assistente inteligente para escolha do seu imóvel
             </div>
 
-            <h1 className="max-w-2xl text-4xl font-bold leading-tight text-[#1f2933] md:text-6xl">
+            <h1 className="max-w-2xl text-4xl font-bold leading-tight text-texto md:text-6xl">
               Encontre o empreendimento ideal para o seu próximo imóvel.
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#5f6b76]">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-textoSuave">
               Conheça as oportunidades nos empreendimentos Cidade das Águas e
               Paraíso das Araucárias com atendimento personalizado, análise de
               perfil e direcionamento rápido pelo WhatsApp.
@@ -124,7 +127,7 @@ export default function LandingEmpreendimentos() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a
                 href="#assistente"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#a87945] px-7 py-4 font-semibold text-white transition hover:bg-[#8d6335]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-oliva px-7 py-4 font-semibold text-white transition hover:bg-cafe"
               >
                 Usar assistente
                 <ArrowRight size={18} />
@@ -133,7 +136,7 @@ export default function LandingEmpreendimentos() {
               <a
                 href={whatsappUrl}
                 target="_blank"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1f2933]/15 bg-white px-7 py-4 font-semibold text-[#1f2933] transition hover:bg-[#f1eadf]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-texto/15 bg-white px-7 py-4 font-semibold text-texto transition hover:bg-bege"
               >
                 <MessageCircle size={18} />
                 Atendimento direto
@@ -169,13 +172,13 @@ export default function LandingEmpreendimentos() {
       {/* Empreendimentos */}
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10 max-w-3xl">
-          <p className="text-sm uppercase tracking-[0.25em] text-[#a87945]">
+          <p className="text-sm uppercase tracking-[0.25em] text-oliva">
             Empreendimentos
           </p>
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">
             Conheça as opções em destaque
           </h2>
-          <p className="mt-4 text-[#5f6b76]">
+          <p className="mt-4 text-textoSuave">
             Uma página pensada para gerar interesse, tirar dúvidas iniciais e
             levar o cliente rapidamente para o atendimento comercial.
           </p>
@@ -221,7 +224,7 @@ export default function LandingEmpreendimentos() {
       {/* Galeria */}
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10 max-w-3xl">
-          <p className="text-sm uppercase tracking-[0.25em] text-[#a87945]">
+          <p className="text-sm uppercase tracking-[0.25em] text-oliva">
             Galeria dos empreendimentos
           </p>
 
@@ -229,30 +232,30 @@ export default function LandingEmpreendimentos() {
             Veja imagens do Cidade das Águas e Paraíso das Araucárias
           </h2>
 
-          <p className="mt-4 text-[#5f6b76]">
+          <p className="mt-4 text-textoSuave">
             Conheça os detalhes visuais dos empreendimentos e escolha qual
             combina melhor com seu momento de vida ou investimento.
           </p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">
-          <EmpreendimentoCarousel
+          <div className="min-w-0 scroll-mt-6" id="cidade-das-aguas"><EmpreendimentoCarousel
             title="Cidade das Águas"
             subtitle="Um empreendimento urbano, moderno e planejado para quem busca praticidade, conforto e valorização."
             location="Cidade das Águas"
             logoSrc="/empreendimentos/logos/logo-cda.png"
             logoAlt="Logo Cidade das Águas"
             images={cidadeDasAguasImages}
-          />
+          /></div>
 
-          <EmpreendimentoCarousel
+          <div className="min-w-0 scroll-mt-6" id="paraiso-das-araucarias"><EmpreendimentoCarousel
             title="Paraíso das Araucárias"
             subtitle="Um condomínio integrado à natureza, com áreas verdes, lago e uma proposta voltada à qualidade de vida."
             location="Paraíso das Araucárias"
             logoSrc="/empreendimentos/logos/logo-pda.png"
             logoAlt="Logo Paraíso das Araucárias"
             images={paraisoDasAraucariasImages}
-          />
+          /></div>
         </div>
       </section>
 
@@ -284,7 +287,7 @@ export default function LandingEmpreendimentos() {
       <section id="assistente" className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-[#a87945]">
+            <p className="text-sm uppercase tracking-[0.25em] text-oliva">
               Assistente de imóveis
             </p>
 
@@ -292,7 +295,7 @@ export default function LandingEmpreendimentos() {
               Descubra qual empreendimento combina com você.
             </h2>
 
-            <p className="mt-4 text-[#5f6b76]">
+            <p className="mt-4 text-textoSuave">
               Responda algumas perguntas e receba uma recomendação inicial.
               Depois, fale direto com a Geovana pelo WhatsApp.
             </p>
@@ -315,12 +318,12 @@ export default function LandingEmpreendimentos() {
 
           <div className="rounded-[2rem] border border-black/5 bg-white p-4 shadow-2xl">
             <div className="flex items-center gap-3 border-b border-black/5 px-4 py-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#a87945] text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-oliva text-white">
                 <MessageCircle size={22} />
               </div>
               <div>
                 <h3 className="font-semibold">Assistente Geovana Imóveis</h3>
-                <p className="text-sm text-[#6b7280]">
+                <p className="text-sm text-textoSuave">
                   Online para te orientar
                 </p>
               </div>
@@ -337,8 +340,8 @@ export default function LandingEmpreendimentos() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       message.role === "user"
-                        ? "bg-[#1f2933] text-white"
-                        : "bg-[#f1eadf] text-[#1f2933]"
+                        ? "bg-texto text-white"
+                        : "bg-bege text-texto"
                     }`}
                   >
                     {message.content}
@@ -348,7 +351,7 @@ export default function LandingEmpreendimentos() {
 
               {loading && (
                 <div className="flex justify-start">
-                  <div className="rounded-2xl bg-[#f1eadf] px-4 py-3 text-sm text-[#1f2933]">
+                  <div className="rounded-2xl bg-bege px-4 py-3 text-sm text-texto">
                     Analisando seu perfil...
                   </div>
                 </div>
@@ -363,12 +366,12 @@ export default function LandingEmpreendimentos() {
                   if (e.key === "Enter") sendMessage();
                 }}
                 placeholder="Digite sua dúvida..."
-                className="flex-1 rounded-full border border-black/10 bg-[#f7f3ec] px-5 py-3 text-sm outline-none focus:border-[#a87945]"
+                className="flex-1 rounded-full border border-black/10 bg-begeClaro px-5 py-3 text-sm outline-none focus:border-oliva"
               />
 
               <button
                 onClick={() => sendMessage()}
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-[#a87945] text-white transition hover:bg-[#8d6335]"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-oliva text-white transition hover:bg-cafe"
                 aria-label="Enviar mensagem"
               >
                 <Send size={18} />
@@ -391,10 +394,10 @@ export default function LandingEmpreendimentos() {
 
       {/* CTA Final */}
       <section className="px-6 pb-20">
-        <div className="mx-auto max-w-7xl rounded-[2rem] bg-[#1f2933] p-10 text-white md:p-14">
+        <div className="mx-auto max-w-7xl rounded-[2rem] bg-cafe p-10 text-white md:p-14">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <p className="text-sm uppercase tracking-[0.25em] text-[#d8b98c]">
+              <p className="text-sm uppercase tracking-[0.25em] text-areia">
                 Atendimento personalizado
               </p>
               <h2 className="mt-3 text-3xl font-bold">
@@ -409,7 +412,7 @@ export default function LandingEmpreendimentos() {
             <a
               href={whatsappUrl}
               target="_blank"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-[#1f2933] transition hover:bg-[#f1eadf]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-texto transition hover:bg-bege"
             >
               Chamar no WhatsApp
               <ArrowRight size={18} />
@@ -423,7 +426,7 @@ export default function LandingEmpreendimentos() {
 
 function InfoBadge({ text }: { text: string }) {
   return (
-    <div className="rounded-full border border-black/5 bg-white/70 px-4 py-2 text-center text-sm text-[#5f6b76]">
+    <div className="rounded-full border border-black/5 bg-white/70 px-4 py-2 text-center text-sm text-textoSuave">
       {text}
     </div>
   );
@@ -451,11 +454,11 @@ function HeroImageCard({
       </div>
 
       <div className="p-5">
-        <p className="text-sm uppercase tracking-[0.25em] text-[#a87945]">
+        <p className="text-sm uppercase tracking-[0.25em] text-oliva">
           Empreendimento
         </p>
-        <h3 className="mt-2 text-2xl font-bold text-[#1f2933]">{title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-[#5f6b76]">
+        <h3 className="mt-2 text-2xl font-bold text-texto">{title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-textoSuave">
           {description}
         </p>
       </div>
@@ -492,20 +495,20 @@ function EnterpriseCard({
           <img src={logoSrc} alt={`Logo ${title}`} className="max-h-12 w-auto object-contain" />
         </div>
 
-        <div className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 text-[#a87945] shadow-lg backdrop-blur">
+        <div className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 text-oliva shadow-lg backdrop-blur">
           {icon}
         </div>
       </div>
 
       <div className="p-8">
         <h3 className="text-2xl font-bold">{title}</h3>
-        <p className="mt-4 leading-relaxed text-[#5f6b76]">{description}</p>
+        <p className="mt-4 leading-relaxed text-textoSuave">{description}</p>
 
         <div className="mt-6 space-y-3">
           {bullets.map((bullet) => (
             <div key={bullet} className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 text-[#8fb6a7]" size={18} />
-              <p className="text-sm text-[#5f6b76]">{bullet}</p>
+              <CheckCircle2 className="mt-0.5 text-salvia" size={18} />
+              <p className="text-sm text-textoSuave">{bullet}</p>
             </div>
           ))}
         </div>
@@ -513,7 +516,7 @@ function EnterpriseCard({
         <a
           href={whatsappUrl}
           target="_blank"
-          className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1f2933] px-6 py-4 font-semibold text-white transition hover:bg-[#111827]"
+          className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-texto px-6 py-4 font-semibold text-white transition hover:bg-[#2f3022]"
         >
           {buttonText}
           <ArrowRight size={18} />
@@ -531,9 +534,9 @@ function Benefit({
   description: string;
 }) {
   return (
-    <div className="rounded-3xl bg-[#f7f3ec] p-6">
+    <div className="rounded-3xl bg-begeClaro p-6">
       <h3 className="font-bold">{title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-[#5f6b76]">
+      <p className="mt-3 text-sm leading-relaxed text-textoSuave">
         {description}
       </p>
     </div>
@@ -550,7 +553,7 @@ function QuickQuestion({
   return (
     <button
       onClick={() => onClick(text)}
-      className="flex w-full items-center justify-between rounded-2xl border border-black/5 bg-white px-5 py-4 text-left text-sm font-medium text-[#1f2933] shadow-sm transition hover:bg-[#f1eadf]"
+      className="flex w-full items-center justify-between rounded-2xl border border-black/5 bg-white px-5 py-4 text-left text-sm font-medium text-texto shadow-sm transition hover:bg-bege"
     >
       {text}
       <ArrowRight size={16} />

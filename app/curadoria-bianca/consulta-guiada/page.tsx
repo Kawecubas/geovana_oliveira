@@ -4,7 +4,7 @@ import { PaginaImoveisEscolas } from "@/components/PaginaImoveisEscolas";
 // Versão guiada (mapa mental) da curadoria da Bianca. Fora do Google.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: "Consulta guiada para a Bianca | Geovana de Oliveira Imóveis",
+  title: "Consulta guiada para a Bianca | Geovana Oliveira",
   description: "Mapa mental dos bairros, colégios e imóveis selecionados em Joinville.",
 };
 

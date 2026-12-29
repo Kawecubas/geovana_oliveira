@@ -1,50 +1,125 @@
-import Image from "next/image";
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { getWhatsappUrl, siteConfig } from "@/lib/site";
 
 export function Header() {
+  const path = usePathname();
+  const [open, set] = useState<"menu" | "featured" | null>(null);
+  const [items, show] = useState<{ href: string; title: string }[]>([]);
+  const header = useRef<HTMLElement>(null);
+  const close = () => set(null);
+  useEffect(() => {
+    close();
+    const controller = new AbortController();
+    const refresh = () =>
+      fetch("/api/destaques", { signal: controller.signal, cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data) show(data);
+        })
+        .catch(() => {});
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      controller.abort();
+      window.removeEventListener("focus", refresh);
+    };
+  }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: Event) {
+      if (!header.current?.contains(e.target as Node)) close();
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        header.current
+          ?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')
+          ?.focus();
+        close();
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
   return (
-    <header className="sticky top-0 z-40 border-b border-champagne/30 bg-begeClaro/90 text-cafe shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 lg:px-10">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="relative h-14 w-14 overflow-hidden rounded-full border border-champagne/70 bg-white shadow-soft">
-            <Image
-              src="/images/G.svg"
-              alt="Logo Geovana de Oliveira Imóveis"
-              fill
-              className="object-contain p-2"
-              priority
-            />
-          </div>
-
-          <div className="hidden sm:block">
-            <p className="text-base font-semibold tracking-[0.20em] text-cafe">
-              GEOVANA
-            </p>
-            <p className="text-xs uppercase tracking-[0.26em] text-textoSuave">
-              Oliveira Imóveis
-            </p>
-          </div>
-        </Link>
-
-        <nav className="hidden items-center gap-6 text-sm lg:flex">
-          {siteConfig.navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="font-medium text-textoSuave transition hover:text-ouroFosco"
-            >
-              {item.label}
+    <header className="geo-nav" ref={header}>
+      <div className="geo-bar">
+        <nav aria-label="Principal" className="geo-links">
+          <button
+            aria-label={open === "menu" ? "Fechar menu" : "Abrir menu"}
+            aria-controls="geo-menu"
+            aria-expanded={open === "menu"}
+            onClick={() => set(open === "menu" ? null : "menu")}
+          >
+            {open === "menu" ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <div className="geo-drop" id="geo-menu" hidden={open !== "menu"}>
+            <Link href="/imoveis" onClick={close}>
+              Imóveis
             </Link>
-          ))}
+            {siteConfig.navigation.map((i) => (
+              <Link
+                key={i.href}
+                href={i.href}
+                aria-current={path === i.href ? "page" : undefined}
+                onClick={close}
+              >
+                {i.label}
+              </Link>
+            ))}
+          </div>
+          <Link href="/imoveis" onClick={close}>
+            Imóveis
+          </Link>
+          <Link href="/sobre-geovana" onClick={close}>
+            Sobre
+          </Link>
+          {!!items.length && (
+            <>
+              <button
+                className="geo-feature"
+                aria-controls="geo-featured"
+                aria-expanded={open === "featured"}
+                onClick={() => set(open === "featured" ? null : "featured")}
+              >
+                Destaques <ChevronDown size={15} />
+              </button>
+              <div
+                id="geo-featured"
+                className="geo-drop"
+                hidden={open !== "featured"}
+              >
+                {items.map((i) => (
+                  <a key={i.href} href={i.href} onClick={close}>
+                    {i.title}
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
         </nav>
-
+        <Link href="/" onClick={close}>
+          <img src="/brand/logo-vertical.svg" alt="Geovana Oliveira · Início" />
+        </Link>
         <a
           href={getWhatsappUrl()}
+          aria-label="Fale comigo pelo WhatsApp"
+          className="olive"
+          onClick={close}
           target="_blank"
-          className="rounded-full bg-cafe px-5 py-2.5 text-sm font-semibold text-champagne shadow-soft transition hover:bg-marrom"
+          rel="noopener noreferrer"
         >
-          WhatsApp direto
+          <MessageCircle size={19} />
+          <span>Fale comigo</span>
         </a>
       </div>
     </header>

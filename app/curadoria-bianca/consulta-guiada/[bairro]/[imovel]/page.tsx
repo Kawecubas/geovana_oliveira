@@ -16,7 +16,7 @@ export function generateMetadata({ params }: Params): Metadata {
   const imovel = ramoPorSlug(params.bairro)?.itens.find((i) => slugImovel(i) === params.imovel);
   return {
     robots: { index: false, follow: false },
-    title: `${imovel?.titulo ?? "Imóvel"} · Consulta guiada para a Bianca | Geovana de Oliveira Imóveis`,
+    title: `${imovel?.titulo ?? "Imóvel"} · Consulta guiada para a Bianca | Geovana Oliveira`,
   };
 }
 

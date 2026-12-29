@@ -5,6 +5,7 @@ import { escolas, imoveis, distanciaMetros, VALOR_DESTAQUE, type Imovel } from "
 import { TIPOS_LUGAR, lugaresProximos, type TipoLugar } from "@/lib/proximidades";
 import { getWhatsappUrl } from "@/lib/site";
 import { GaleriaFotos } from "@/components/GaleriaFotos";
+import { dadosCapa } from "@/components/CapaImovel";
 
 /** Abre a ficha do imóvel de qualquer lugar da página. */
 export function abrirDetalhesImovel(codigo: string) {
@@ -168,7 +169,14 @@ export function DetalhesImovelHost() {
             codigo={imovel.codigo}
             fotoPrincipal={imovel.foto}
             titulo={imovel.titulo}
-            altura="h-60 sm:h-96"
+            altura="h-[26rem] sm:h-[28rem]"
+            capa={dadosCapa({
+              local: `${imovel.bairro} · Joinville`,
+              area: imovel.area,
+              quartos: imovel.dormitorios,
+              suites: imovel.suites,
+              vagas: imovel.vagas,
+            })}
           />
           <button
             onClick={() => setCodigo(null)}
@@ -178,7 +186,7 @@ export function DetalhesImovelHost() {
             ×
           </button>
           {imovel.preco < VALOR_DESTAQUE && (
-            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#A9823F] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-begeClaro">
+            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#7E604B] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-begeClaro">
               Abaixo de R$ 2 mi
             </span>
           )}

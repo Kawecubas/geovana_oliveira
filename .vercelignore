@@ -1,0 +1,10 @@
+.git
+.next
+.vercel
+.env*
+mysql
+materiais e fontes
+Claude outputs
+node_modules
+*.md
+*.txt

@@ -1,69 +1,72 @@
-import Image from "next/image";
+import { ContactLinks } from "@/components/ContactLinks";
 import Link from "next/link";
 import { getWhatsappUrl, siteConfig } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="bg-cafe px-6 py-12 text-begeClaro lg:px-10">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1fr_1fr_1fr]">
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="relative h-14 w-14 overflow-hidden rounded-full border border-champagne/60 bg-begeClaro">
-              <Image
-                src="/images/logo-geovana.png"
-                alt="Logo Geovana de Oliveira Imóveis"
-                fill
-                className="object-contain p-2"
-              />
-            </div>
+    <footer className="bg-oliva text-champagne">
+      <div className="mx-auto max-w-7xl px-5 pb-28 pt-16 sm:px-8 lg:px-10 lg:pb-12 lg:pt-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-vertical-claro.svg"
+              alt="Geovana Oliveira Curadoria Imobiliária"
+              className="h-24 w-auto"
+            />
+            <p className="mt-8 max-w-sm font-serif text-xl italic leading-snug text-begeClaro/90">
+              A corretora de confiança que acompanha sua família em cada fase da vida.
+            </p>
+            <ContactLinks />
+          </div>
 
-            <div>
-              <p className="text-lg font-semibold tracking-[0.22em] text-champagne">
-                GEOVANA
-              </p>
-              <p className="text-xs uppercase tracking-[0.25em] text-bege/70">
-                Oliveira Imóveis
-              </p>
+          <div>
+            <p className="text-[0.7rem] uppercase tracking-[0.3em] text-salvia">Navegação</p>
+            <ul className="mt-5 grid gap-3">
+              {siteConfig.navigation.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-champagne/80 transition hover:text-begeClaro">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-4 border-t border-champagne/20 pt-4 text-sm">
+              <Link href="/imoveis">Todos os imóveis</Link>
+              <Link href="/privacidade">Privacidade</Link>
             </div>
           </div>
 
-          <p className="mt-5 max-w-sm leading-7 text-bege/75">
-            Consultoria imobiliária personalizada para lançamentos, imóveis de
-            alto padrão e decisões patrimoniais mais seguras.
-          </p>
-        </div>
+          <div>
+            <p className="text-[0.7rem] uppercase tracking-[0.3em] text-salvia">Onde atuo</p>
+            <p className="mt-5 text-sm leading-7 text-champagne/80">
+              {siteConfig.regions.map((region) => <span key={region} className="block">{region}</span>)}
+            </p>
 
-        <div>
-          <h3 className="font-semibold text-champagne">Navegação</h3>
-          <div className="mt-4 grid gap-2">
-            {siteConfig.navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-bege/75 transition hover:text-champagne"
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <a
+                href={getWhatsappUrl("Olá, Geovana. Vim pelo site e gostaria de conversar.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
               >
-                {item.label}
-              </Link>
-            ))}
+                WhatsApp
+              </a>
+              <a
+                href={siteConfig.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                Instagram
+              </a>
+            </div>
           </div>
         </div>
 
-        <div>
-          <h3 className="font-semibold text-champagne">Contato direto</h3>
-          <p className="mt-4 leading-7 text-bege/75">
-            Receba uma seleção personalizada de imóveis de acordo com seu perfil,
-            momento de vida e objetivo de investimento.
-          </p>
-
-          <a
-            href={getWhatsappUrl(
-              "Olá, Geovana. Quero falar sobre imóveis de alto padrão."
-            )}
-            target="_blank"
-            className="mt-5 inline-flex rounded-full border border-champagne/60 px-5 py-3 font-semibold text-champagne transition hover:bg-champagne hover:text-cafe"
-          >
-            Chamar no WhatsApp
-          </a>
+        <div className="mt-16 flex flex-col gap-3 border-t border-champagne/20 pt-6 text-xs text-champagne/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Geovana Oliveira · Curadoria Imobiliária · CRECI 43844</p>
+          <a href={"tel:+"+siteConfig.whatsappNumber}>+{siteConfig.whatsappNumber}</a><p>{siteConfig.instagramHandle}</p>
         </div>
       </div>
     </footer>

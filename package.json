@@ -9,7 +9,11 @@
     "lint": "next lint",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "db:local": "prisma dev -d --name geovana --port 51213 --db-port 51214 --shadow-db-port 51215",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.mjs",
+    "db:setup": "prisma generate && prisma db push && node prisma/seed.mjs"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

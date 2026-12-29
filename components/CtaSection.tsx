@@ -6,30 +6,30 @@ type CtaProps = {
 };
 
 export function CtaSection({
-  title = "Receba uma seleção personalizada para o seu perfil.",
-  description = "A Geovana acompanha sua jornada com atendimento direto, criterioso e consultivo.",
+  title = "Você me conta o que procura. Eu cuido da sua busca.",
+  description = "Atendimento direto, com escuta, critério e transparência — sem pressa e sem pressão.",
 }: CtaProps) {
   return (
-    <section className="bg-bege px-6 py-20 lg:px-10">
-      <div className="mx-auto max-w-7xl rounded-[2rem] bg-[#8A6A3D] p-8 text-begeClaro md:p-12">
-        <div className="grid gap-8 lg:grid-cols-[1fr_0.45fr] lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#F2D58C]">
-              Atendimento personalizado
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-5xl">{title}</h2>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-begeClaro/85">
-              {description}
-            </p>
-          </div>
+    <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div className="mx-auto grid max-w-7xl overflow-hidden bg-cafe text-begeClaro md:grid-cols-[1fr_0.6fr]">
+        <div className="p-8 sm:p-12 lg:p-16">
+          <p className="brand-eyebrow text-salvia">Atendimento personalizado</p>
+          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
+          <p className="mt-6 max-w-xl text-base leading-8 text-champagne/85 sm:text-lg">{description}</p>
           <a
             href={getWhatsappUrl()}
             target="_blank"
-            className="rounded-full bg-cafe px-7 py-4 text-center font-semibold text-ouro transition hover:bg-marrom"
+            rel="noopener noreferrer"
+            className="btn btn-light mt-9 w-full sm:w-auto"
           >
-            Contato direto via WhatsApp
+            Conversar no WhatsApp
           </a>
         </div>
+        <div
+          aria-hidden
+          className="min-h-64 bg-cover bg-center md:min-h-full"
+          style={{ backgroundImage: "url('/brand/fotos/janela-mar.webp')", backgroundPosition: "center 40%" }}
+        />
       </div>
     </section>
   );

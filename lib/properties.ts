@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { publicado } from "@/lib/retirados";
 
 // Se o banco não responder (por exemplo durante o build na Vercel), a página
 // sai com a lista vazia em vez de derrubar o deploy; ela se atualiza depois.
@@ -14,7 +15,7 @@ async function seguro<T>(consulta: () => Promise<T>, vazio: T): Promise<T> {
 export async function getFeaturedProperties() {
   return seguro(() => prisma.property.findMany({
     where: {
-      status: "available",
+      ...publicado,
       isFeatured: true,
     },
     include: {
@@ -34,7 +35,7 @@ export async function getFeaturedProperties() {
 export async function getLaunchProperties() {
   return seguro(() => prisma.property.findMany({
     where: {
-      status: "available",
+      ...publicado,
       isLaunch: true,
     },
     include: {
@@ -53,7 +54,7 @@ export async function getLaunchProperties() {
 export async function getLuxuryProperties() {
   return seguro(() => prisma.property.findMany({
     where: {
-      status: "available",
+      ...publicado,
       isLuxury: true,
     },
     include: {
@@ -94,7 +95,7 @@ type PropertySearchFilters = {
 
 export async function getRecommendedProperties(filters: PropertySearchFilters) {
   const where: any = {
-    status: "available",
+    ...publicado,
   };
 
   if (filters.propertyType) {

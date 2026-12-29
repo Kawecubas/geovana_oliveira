@@ -1,16 +1,17 @@
-type LeadPayload = {
-  id: number;
-  name: string;
-  phone: string;
-  email?: string | null;
-  interest?: string | null;
-  sourcePage?: string | null;
-  propertyType?: string | null;
-  investmentBand?: string | null;
-  message?: string | null;
-};
+import { isKommoConfigured, sendLeadToKommo, type KommoLeadInput } from "@/lib/kommo";
 
+export type LeadPayload = KommoLeadInput;
+
+/**
+ * Envia o lead para o CRM.
+ * - Com KOMMO_SUBDOMAIN + KOMMO_ACCESS_TOKEN configurados, usa a API do Kommo.
+ * - Senão, se CRM_WEBHOOK_URL existir, faz um POST genérico (compatibilidade).
+ */
 export async function sendLeadToCrm(lead: LeadPayload) {
+  if (isKommoConfigured()) {
+    return sendLeadToKommo(lead);
+  }
+
   const webhookUrl = process.env.CRM_WEBHOOK_URL;
   const token = process.env.CRM_API_TOKEN;
   const provider = process.env.CRM_PROVIDER || "generic";
@@ -19,7 +20,7 @@ export async function sendLeadToCrm(lead: LeadPayload) {
     return {
       sent: false,
       status: "not_configured",
-      message: "CRM_WEBHOOK_URL não configurado.",
+      message: "Nenhum CRM configurado (KOMMO_* ou CRM_WEBHOOK_URL).",
     };
   }
 
@@ -32,7 +33,7 @@ export async function sendLeadToCrm(lead: LeadPayload) {
     body: JSON.stringify({
       provider,
       lead,
-      tags: ["site-geovana", "imoveis-alto-padrao", "curadoria-imobiliaria"],
+      tags: ["site-geovana", "curadoria-imobiliaria"],
     }),
   });
 

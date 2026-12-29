@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/bitrix24/sync", "schedule": "0 9 * * *" }
+  ]
+}

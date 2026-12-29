@@ -21,7 +21,7 @@ export function PaginaImoveisEscolas({ eyebrow, titulo, descricao, origem, guiad
   return (
     <main className="bg-bege text-cafe">
       <section
-        className={`bg-gradient-to-br from-cafe via-marrom to-[#8A6A3D] px-4 text-begeClaro sm:px-6 lg:px-10 lg:py-20 ${
+        className={`bg-gradient-to-br from-cafe via-marrom to-oliva px-4 text-begeClaro sm:px-6 lg:px-10 lg:py-20 ${
           compacto ? "py-8 sm:py-14" : "py-14"
         }`}
       >
@@ -50,14 +50,14 @@ export function PaginaImoveisEscolas({ eyebrow, titulo, descricao, origem, guiad
             )}
           </div>
           <div
-            className={`w-44 shrink-0 self-start rounded-[1.5rem] bg-begeClaro p-4 shadow-premium sm:w-56 md:w-72 md:self-center md:rounded-[2rem] md:p-6 ${
+            className={`w-40 shrink-0 self-start sm:w-52 md:w-64 md:self-center ${
               compacto ? "hidden md:block" : ""
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo-geovana.png"
-              alt="Geovana de Oliveira Imóveis · CRECI 43844"
+              src="/brand/logo-vertical-claro.svg"
+              alt="Geovana Oliveira Curadoria Imobiliária · CRECI 43844"
               className="h-auto w-full"
             />
           </div>

@@ -4,6 +4,7 @@ import { Etapas } from "@/components/CuradoriaGuiada";
 import { FichaCorpo } from "@/components/DetalhesImovel";
 import { MapaBairroControlado } from "@/components/MapaBairroControlado";
 import { GaleriaFotos } from "@/components/GaleriaFotos";
+import { dadosCapa } from "@/components/CapaImovel";
 import { VALOR_DESTAQUE } from "@/lib/imoveis-escolas";
 import { distTexto, moeda, moedaCurta, ramoPorSlug, ramos, slugImovel } from "@/lib/curadoria";
 import { getWhatsappUrl } from "@/lib/site";
@@ -26,7 +27,7 @@ function Trilha({ nome, basePath, passos }: Base & { passos: { label: string; hr
               {p.label}
             </Link>
           ) : (
-            <span className="rounded-full bg-[#A9823F] px-3 py-1 font-semibold text-begeClaro">{p.label}</span>
+            <span className="rounded-full bg-[#7E604B] px-3 py-1 font-semibold text-begeClaro">{p.label}</span>
           )}
         </span>
       ))}
@@ -36,7 +37,7 @@ function Trilha({ nome, basePath, passos }: Base & { passos: { label: string; hr
 
 function Cabecalho({ children, titulo, subtitulo }: { children: React.ReactNode; titulo: string; subtitulo: string }) {
   return (
-    <section className="bg-gradient-to-br from-cafe via-marrom to-[#8A6A3D] px-4 py-6 text-begeClaro sm:px-6 sm:py-10 lg:px-10">
+    <section className="bg-gradient-to-br from-cafe via-marrom to-oliva px-4 py-6 text-begeClaro sm:px-6 sm:py-10 lg:px-10">
       <div className="mx-auto max-w-7xl">
         {children}
         <h1 className="mt-4 text-3xl font-semibold leading-tight sm:text-5xl">{titulo}</h1>
@@ -73,10 +74,10 @@ export function PaginaRamo({ nome, basePath, slug }: Base & { slug: string }) {
           {/* Ramo: colégios */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ouroFosco">Colégios mais próximos</p>
-            <ul className="ml-3 mt-3 border-l-2 border-[#A9823F]">
+            <ul className="ml-3 mt-3 border-l-2 border-[#7E604B]">
               {ramo.escolasPerto.map((e) => (
                 <li key={e.id} className="relative pb-3 pl-6 last:pb-0">
-                  <span className="absolute left-0 top-6 h-0.5 w-6 bg-[#A9823F]" aria-hidden />
+                  <span className="absolute left-0 top-6 h-0.5 w-6 bg-[#7E604B]" aria-hidden />
                   <div className="rounded-2xl bg-cafe px-4 py-3 text-begeClaro">
                     <span className="block font-semibold">{e.nome}</span>
                     <span className="block text-sm text-bege/75">
@@ -91,16 +92,16 @@ export function PaginaRamo({ nome, basePath, slug }: Base & { slug: string }) {
           {/* Ramo: imóveis */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ouroFosco">Imóveis deste ramo</p>
-            <ul className="ml-3 mt-3 border-l-2 border-[#A9823F] sm:ml-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:border-l-0">
+            <ul className="ml-3 mt-3 border-l-2 border-[#7E604B] sm:ml-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:border-l-0">
               {ramo.itens.map((i) => {
                 const destaque = i.preco < VALOR_DESTAQUE;
                 return (
                   <li key={i.codigo} className="relative pb-3 pl-6 last:pb-0 sm:p-0">
-                    <span className="absolute left-0 top-10 h-0.5 w-6 bg-[#A9823F] sm:hidden" aria-hidden />
+                    <span className="absolute left-0 top-10 h-0.5 w-6 bg-[#7E604B] sm:hidden" aria-hidden />
                     <Link
                       href={`${basePath}/${slug}/${slugImovel(i)}`}
                       className={`flex h-full gap-3 overflow-hidden rounded-2xl bg-begeClaro p-2 shadow-soft transition hover:-translate-y-0.5 sm:flex-col sm:p-0 ${
-                        destaque ? "ring-2 ring-[#A9823F]" : ""
+                        destaque ? "ring-2 ring-[#7E604B]" : ""
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -112,7 +113,7 @@ export function PaginaRamo({ nome, basePath, slug }: Base & { slug: string }) {
                       />
                       <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:p-4">
                         {destaque && (
-                          <span className="w-fit rounded-full bg-[#A9823F] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-begeClaro">
+                          <span className="w-fit rounded-full bg-[#7E604B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-begeClaro">
                             Abaixo de R$ 2 mi
                           </span>
                         )}
@@ -186,10 +187,17 @@ export function PaginaImovel({ nome, basePath, slug, imovelSlug }: Base & { slug
             codigo={imovel.codigo}
             fotoPrincipal={imovel.foto}
             titulo={imovel.titulo}
-            altura="h-64 sm:h-[28rem]"
+            altura="h-[26rem] sm:h-[32rem]"
+            capa={dadosCapa({
+              local: `${imovel.bairro} · Joinville`,
+              area: imovel.area,
+              quartos: imovel.dormitorios,
+              suites: imovel.suites,
+              vagas: imovel.vagas,
+            })}
             selo={
               imovel.preco < VALOR_DESTAQUE ? (
-                <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#A9823F] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-begeClaro">
+                <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#7E604B] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-begeClaro">
                   Abaixo de R$ 2 mi
                 </span>
               ) : null

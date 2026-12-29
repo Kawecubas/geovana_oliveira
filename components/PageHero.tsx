@@ -5,36 +5,44 @@ type PageHeroProps = {
   eyebrow: string;
   title: string;
   description: string;
+  image?: string;
 };
 
-export function PageHero({ eyebrow, title, description }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  image = "/brand/fotos/interior-poltrona.webp",
+}: PageHeroProps) {
   return (
-    <section className="bg-gradient-to-br from-cafe via-marrom to-[#8A6A3D] px-6 py-20 text-begeClaro lg:px-10">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-ouro">
-          {eyebrow}
-        </p>
-        <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight md:text-6xl">
-          {title}
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-bege/85">
-          {description}
-        </p>
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-          <a
-            href={getWhatsappUrl()}
-            target="_blank"
-            className="rounded-full bg-ouro px-7 py-4 text-center font-semibold text-cafe transition hover:bg-ouroFosco"
-          >
-            Falar com a Geovana
-          </a>
-          <Link
-            href="/curadoria-imobiliaria"
-            className="rounded-full border border-bege/40 px-7 py-4 text-center font-semibold text-begeClaro transition hover:bg-white/10"
-          >
-            Entender a curadoria
-          </Link>
+    <section className="relative overflow-hidden bg-oliva text-begeClaro">
+      <div className="mx-auto grid max-w-7xl lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28">
+          <p className="brand-eyebrow text-salvia">{eyebrow}</p>
+          <h1 className="mt-6 max-w-3xl text-[1.9rem] sm:text-4xl lg:text-[3.1rem]">{title}</h1>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-champagne/90 sm:text-lg">
+            {description}
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={getWhatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-light"
+            >
+              Falar com a Geovana
+            </a>
+            <Link href="/curadoria-imobiliaria" className="btn btn-outline text-begeClaro">
+              Entender a curadoria
+            </Link>
+          </div>
         </div>
+
+        <div
+          aria-hidden
+          className="hidden bg-cover bg-center lg:block"
+          style={{ backgroundImage: `url('${image}')` }}
+        />
       </div>
     </section>
   );
