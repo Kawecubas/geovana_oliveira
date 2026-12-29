@@ -51,7 +51,8 @@ export const escolas: Escola[] = [
   { id: "conexao", nome: "Colégio Conexão", endereco: "R. Dona Francisca, 910", bairro: "Saguaçu", niveis: "Infantil ao Médio", enem: 596, lat: -26.293594, lng: -48.8416 },
 ];
 
-const foto = (codigo: string) => `/imoveis-escolas/${codigo}.jpg`;
+// Acervo da página de escolas. Só entram imóveis com fotos próprias ou autorizadas, sem marca-d'água.
+// foto: "/imoveis-escolas/CODIGO.jpg" (arquivo em public/imoveis-escolas).
 
 // Só aparecem na página imóveis ativos com área privativa a partir de AREA_MINIMA
 // (ou marcados com incluirAbaixoDaArea).
@@ -60,13 +61,7 @@ export const AREA_MINIMA = 145;
 // Imóveis abaixo deste valor ganham destaque na página.
 export const VALOR_DESTAQUE = 2_000_000;
 
-export const todosImoveis: Imovel[] = [
-  // Inclusões de outubro/2026
-  { codigo: "KAA", titulo: "Edifício Kaá (Laguna)", tipo: "Apartamento na planta", bairro: "Atiradores", rua: "Rua Pernambuco", preco: 2477179, area: 162, dormitorios: 3, suites: 3, vagas: 2, destaque: "Lançamento da Construtora Laguna, torre de 27 pavimentos; entrega prevista para fev/2027. Valor \"a partir de\".", link: "https://www.manhaesimoveis.com.br/imovel/apartamento-no-edificio-kaa-joinville-atiradores-3-quartos-2-garagens-venda-ref-90/", foto: foto("KAA"), lat: -26.309552, lng: -48.854096, aproximado: true },
-  { codigo: "CN43489314", titulo: "Apartamento Euzébio de Queirós", tipo: "Apartamento", bairro: "Atiradores", rua: "Rua Euzébio de Queirós", preco: 1790000, area: 164, dormitorios: 3, suites: 3, vagas: 2, condominio: 890, destaque: "Andar alto, de frente, sol da manhã e semimobiliado, perto da Otto Boehm.", link: "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-atiradores-227m2-RS1790000/id-43489314/", foto: foto("CN43489314"), lat: -26.3035, lng: -48.8585, aproximado: true },
-  { codigo: "CN46556121", titulo: "Apartamento Rua Aracaju", tipo: "Apartamento", bairro: "Santo Antônio", rua: "Rua Aracaju", preco: 1720000, area: 167, dormitorios: 3, suites: 3, vagas: 2, condominio: 870, iptu: 2100, destaque: "Vista livre para a Serra do Mar, depósito usado como escritório; a cinco minutos do Bonja.", link: "https://www.chavesnamao.com.br/imovel/apartamento-a-venda-3-quartos-com-garagem-sc-joinville-santo-antonio-185m2-RS1720000/id-46556121/", foto: foto("CN46556121"), lat: -26.276962, lng: -48.853881, aproximado: true },
-  // Seleção original entre 145 e 180 m²
-];
+export const todosImoveis: Imovel[] = [];
 
 export const imoveis: Imovel[] = todosImoveis.filter(
   (i) => i.ativo !== false && (i.area >= AREA_MINIMA || i.incluirAbaixoDaArea)

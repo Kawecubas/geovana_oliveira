@@ -3,6 +3,10 @@
 // Para voltar a exibir um deles, apague o slug desta lista e publique o site.
 export const retirados: string[] = [
   "residencial-teste",
+  // Fotos com marca-d'água de outras imobiliárias (retirados em 29/12/2026)
+  "joinville-kaa",
+  "joinville-cn43489314",
+  "joinville-cn46556121",
   // Anúncios da Otto House (retirados em 29/12/2026)
   "joinville-24167",
   "joinville-27812",

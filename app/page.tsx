@@ -82,9 +82,15 @@ export default async function Page() {
               <Cards list={list.slice(0, 6)} />
             </>
           )}
-          <a href="/imoveis" className="olive mt-8">
-            Ver todos os imóveis <ArrowRight size={17} />
-          </a>
+          {list.length ? (
+            <a href="/imoveis" className="olive mt-8">
+              Ver todos os imóveis <ArrowRight size={17} />
+            </a>
+          ) : (
+            <a href="/busca-personalizada" className="olive mt-8">
+              Quero uma busca personalizada <ArrowRight size={17} />
+            </a>
+          )}
         </section>
         <section className="grid md:grid-cols-2 items-center bg-bege text-left">
           <img

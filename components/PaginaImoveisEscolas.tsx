@@ -1,7 +1,8 @@
 import { MapaImoveisEscolas } from "@/components/MapaImoveisEscolas";
 import { CuradoriaGuiada } from "@/components/CuradoriaGuiada";
 import { LeadForm } from "@/components/LeadForm";
-import { escolas } from "@/lib/imoveis-escolas";
+import { escolas, imoveis } from "@/lib/imoveis-escolas";
+import { getWhatsappUrl } from "@/lib/site";
 
 type Props = {
   eyebrow: string;
@@ -18,6 +19,7 @@ type Props = {
 
 export function PaginaImoveisEscolas({ eyebrow, titulo, descricao, origem, guiadaPara, guiadaBase, linkAlternativo }: Props) {
   const compacto = Boolean(guiadaPara);
+  const vazio = imoveis.length === 0;
   return (
     <main className="bg-bege text-cafe">
       <section
@@ -38,9 +40,11 @@ export function PaginaImoveisEscolas({ eyebrow, titulo, descricao, origem, guiad
             <p
               className={`mt-5 max-w-2xl text-base leading-7 text-bege/85 sm:text-lg sm:leading-8 ${compacto ? "hidden sm:block" : ""}`}
             >
-              {descricao}
+              {vazio
+                ? "Estou renovando esta seleção de imóveis. Fale comigo para receber as opções mais atuais perto do colégio que você prefere."
+                : descricao}
             </p>
-            {linkAlternativo && (
+            {linkAlternativo && !vazio && (
               <a
                 href={linkAlternativo.href}
                 className="mt-6 inline-flex rounded-full bg-champagne px-5 py-3 text-sm font-semibold text-cafe shadow-soft hover:bg-ouro"
@@ -64,14 +68,25 @@ export function PaginaImoveisEscolas({ eyebrow, titulo, descricao, origem, guiad
         </div>
       </section>
 
-      {guiadaPara ? (
+      {vazio ? (
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
+          <a
+            href={getWhatsappUrl("Olá, Geovana! Quero receber opções de imóveis perto de colégios em Joinville.")}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex rounded-full bg-cafe px-6 py-3 text-sm font-semibold text-champagne hover:bg-marrom"
+          >
+            Receber opções pelo WhatsApp
+          </a>
+        </section>
+      ) : guiadaPara ? (
         <CuradoriaGuiada nomeCentro={guiadaPara} basePath={guiadaBase ?? ""} />
       ) : (
         <MapaImoveisEscolas />
       )}
 
       <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-10">
-        <h2 className="text-2xl font-semibold sm:text-3xl">Colégios no mapa</h2>
+        <h2 className="text-2xl font-semibold sm:text-3xl">{vazio ? "Colégios de referência" : "Colégios no mapa"}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-textoSuave">
           Colégios particulares com Ensino Médio e entre as maiores médias no ENEM em Joinville (ranking do portal
           MelhorEscola). Confirme séries, vagas e mensalidades direto com cada escola.
@@ -92,7 +107,7 @@ export function PaginaImoveisEscolas({ eyebrow, titulo, descricao, origem, guiad
             </div>
           ))}
         </div>
-        <p className="mt-6 text-xs leading-5 text-textoSuave">
+        <p className={`mt-6 text-xs leading-5 text-textoSuave ${vazio ? "hidden" : ""}`}>
           Distâncias em linha reta, calculadas a partir da localização dos endereços no OpenStreetMap; alguns imóveis têm
           localização aproximada na rua. Valores dos anúncios em outubro de 2026, sujeitos a alteração.
         </p>
