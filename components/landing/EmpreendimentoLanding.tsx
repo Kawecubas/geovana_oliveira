@@ -76,6 +76,19 @@ export function EmpreendimentoLanding({ e }: { e: Empreendimento }) {
         </div>
       </header>
 
+      {/* Em telas baixas (notebook) a abertura encolhe para os botões não ficarem sob o "Voltar" */}
+      <style>{`
+        @media (min-width: 768px) and (max-height: 860px) {
+          .lp-abertura { padding-top: 96px !important; }
+          .lp-abertura > div:first-child { margin-bottom: 16px; }
+          .lp-abertura > div:first-child img { height: 60px !important; }
+          .lp-abertura > p { margin-bottom: 14px; }
+          .lp-abertura > h1 { font-size: min(4.6rem, 10vh); }
+          .lp-abertura > h1 + p { margin-top: 16px; font-size: 1.2rem; }
+          .lp-abertura > h1 + p + div { margin-top: 22px; }
+        }
+      `}</style>
+
       {/* Abertura */}
       <section id="topo" className="relative overflow-hidden bg-[#3a3b27]" style={{ minHeight: "100svh", display: "flex", flexDirection: "column" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -93,7 +106,7 @@ export function EmpreendimentoLanding({ e }: { e: Empreendimento }) {
           }}
         />
         <div
-          className="relative z-10 mx-auto max-w-7xl px-5 pb-28 md:px-8 md:pb-24"
+          className="lp-abertura relative z-10 mx-auto max-w-7xl px-5 pb-28 md:px-8 md:pb-24"
           style={{ width: "100%", flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingTop: "clamp(130px, 16vh, 170px)" }}
         >
           <div className="mb-8 flex items-center gap-4">
